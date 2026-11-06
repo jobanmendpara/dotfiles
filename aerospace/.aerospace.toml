@@ -235,17 +235,18 @@ automatically-unhide-macos-hidden-apps = true
     shift-down = ['volume set 0', 'mode main']
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Messages|Discord|WhatsApp'
-run = ['move-node-to-workspace 3']
+if.app-name-regex-substring = 'Term|Microsoft Edge'
+run = ['move-node-to-workspace 1']
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'BusyCal|Calendar|Notes|Mail'
-run = ['move-node-to-workspace 4']
+run = ['move-node-to-workspace 2']
 
 [[on-window-detected]]
-if.app-name-regex-substring = '1Password|System Settings'
-run = ['move-node-to-workspace 9']
+if.app-name-regex-substring = 'Messages|Discord|WhatsApp'
+run = ['move-node-to-workspace 3']
 
-# [workspace-to-monitor-force-assignment]
-#
-# 10 = ['secondary', 'main']
+
+[workspace-to-monitor-force-assignment]
+
+10 = ['secondary', 'main']

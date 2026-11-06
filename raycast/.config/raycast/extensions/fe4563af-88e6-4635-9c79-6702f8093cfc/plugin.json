@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "raytyping",
+  "description": "This extension inspired by monkeytype. For developer who loves typing keyboard and measure their speed of typing skill",
+  "author": {
+    "name": "louishuyng"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "messages",
+  "description": "Quickly read your latest messages, open your chats, or send messages to your contacts.",
+  "author": {
+    "name": "thomaslombart"
+  },
+  "license": "MIT",
+  "keywords": [
+    "2fa",
+    "sms",
+    "imessage",
+    "messages",
+    "chat"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "do-not-disturb",
+  "description": "Disable notifications on your Apple devices",
+  "author": {
+    "name": "yakitrak"
+  },
+  "license": "MIT"
+}

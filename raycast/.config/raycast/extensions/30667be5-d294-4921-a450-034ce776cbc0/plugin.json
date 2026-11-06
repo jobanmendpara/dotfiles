@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ray-so",
+  "description": "Create beautiful images of your code using ray.so",
+  "author": {
+    "name": "garrett"
+  },
+  "license": "MIT"
+}

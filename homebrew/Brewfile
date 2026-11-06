@@ -15,8 +15,6 @@ brew "stow"
 
 cask "busyCal"
 cask "busyContacts"
-cask "font-jetbrains-mono-nerd-font"
-cask "font-ubuntu-mono-nerd-font"
 cask "raycast"
 cask "wezterm"
 cask "zen"

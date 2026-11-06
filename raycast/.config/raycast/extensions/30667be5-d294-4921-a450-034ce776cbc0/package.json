@@ -12,9 +12,13 @@
     "samuelkraft",
     "benoit.grelard",
     "sdorra",
-    "sebdanielsson"
+    "sebdanielsson",
+    "0xdhrv"
   ],
   "license": "MIT",
+  "categories": [
+    "Design Tools"
+  ],
   "commands": [
     {
       "name": "create-a-snippet",
@@ -28,163 +32,418 @@
       "title": "Generate Image",
       "subtitle": "ray.so",
       "description": "Use Ray.so to create beautiful images of your code",
-      "mode": "no-view",
-      "preferences": [
-        {
-          "name": "theme",
-          "title": "Theme",
-          "type": "dropdown",
-          "required": false,
-          "description": "Change the background color",
-          "default": "candy",
-          "data": [
-            {
-              "title": "Vercel",
-              "value": "vercel"
-            },
-            {
-              "title": "Evil Rabbit",
-              "value": "rabbit"
-            },
-            {
-              "title": "Supabase",
-              "value": "supabase"
-            },
-            {
-              "title": "Nuxt",
-              "value": "nuxt"
-            },
-            {
-              "title": "Tailwind",
-              "value": "tailwind"
-            },
-            {
-              "title": "Bitmap",
-              "value": "bitmap"
-            },
-            {
-              "title": "Noir",
-              "value": "noir"
-            },
-            {
-              "title": "Ice",
-              "value": "ice"
-            },
-            {
-              "title": "Sand",
-              "value": "sand"
-            },
-            {
-              "title": "Forest",
-              "value": "forest"
-            },
-            {
-              "title": "Mono",
-              "value": "mono"
-            },
-            {
-              "title": "Breeze",
-              "value": "breeze"
-            },
-            {
-              "title": "Candy",
-              "value": "candy"
-            },
-            {
-              "title": "Crimson",
-              "value": "crimson"
-            },
-            {
-              "title": "Falcon",
-              "value": "falcon"
-            },
-            {
-              "title": "Meadow",
-              "value": "meadow"
-            },
-            {
-              "title": "Midnight",
-              "value": "midnight"
-            },
-            {
-              "title": "Raindrop",
-              "value": "raindrop"
-            },
-            {
-              "title": "Sunset",
-              "value": "sunset"
-            }
-          ]
-        },
-        {
-          "name": "padding",
-          "title": "Padding",
-          "type": "dropdown",
-          "required": false,
-          "description": "Set the padding around the code",
-          "default": "64",
-          "data": [
-            {
-              "title": "16",
-              "value": "16"
-            },
-            {
-              "title": "32",
-              "value": "32"
-            },
-            {
-              "title": "64",
-              "value": "64"
-            },
-            {
-              "title": "128",
-              "value": "128"
-            }
-          ]
-        },
-        {
-          "name": "darkMode",
-          "title": "Dark Mode",
-          "type": "checkbox",
-          "description": "Set the theme to light or dark mode",
-          "required": false,
-          "default": true,
-          "label": "Enabled"
-        },
-        {
-          "name": "background",
-          "title": "Background",
-          "type": "checkbox",
-          "description": "Select whether you want a gradient background or not",
-          "required": false,
-          "default": true,
-          "label": "Enabled"
-        }
-      ]
+      "mode": "no-view"
     }
   ],
   "dependencies": {
-    "@raycast/api": "~1.102.3",
-    "@raycast/utils": "^2.2.0"
+    "@raycast/api": "~2.4.1",
+    "@raycast/utils": "^2.3.1"
   },
   "devDependencies": {
-    "@raycast/eslint-config": "^2.0.4",
-    "@types/node": "^22.17.0",
-    "@types/react": "^19.1.1",
-    "eslint": "^9.32.0",
-    "prettier": "^3.6.2",
-    "react": "^19.1.1",
-    "typescript": "~5.8.2"
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.2",
+    "@types/react": "^19.3.0",
+    "@typescript/native": "npm:typescript@~7.0.2",
+    "eslint": "^10.11.0",
+    "prettier": "^3.9.8",
+    "react": "^19.3.0",
+    "typescript": "npm:@typescript/typescript6@~6.0.2"
   },
   "scripts": {
     "build": "ray build -e dist",
     "dev": "ray develop",
     "fix-lint": "ray lint --fix",
     "lint": "ray lint",
-    "publish": "npx @raycast/api@latest publish"
+    "publish": "npx @raycast/api@latest publish",
+    "test": "node --test tests/*.test.cjs"
   },
   "platforms": [
     "macOS",
     "Windows"
-  ]
+  ],
+  "overrides": {
+    "brace-expansion": "5.0.9",
+    "js-yaml@4": "4.3.2"
+  },
+  "preferences": [
+    {
+      "name": "theme",
+      "title": "Theme",
+      "type": "dropdown",
+      "required": false,
+      "description": "Default color theme for commands and AI tools",
+      "default": "candy",
+      "data": [
+        {
+          "title": "Vercel",
+          "value": "vercel"
+        },
+        {
+          "title": "Evil Rabbit",
+          "value": "rabbit"
+        },
+        {
+          "title": "Supabase",
+          "value": "supabase"
+        },
+        {
+          "title": "Tailwind",
+          "value": "tailwind"
+        },
+        {
+          "title": "OpenAI",
+          "value": "openai"
+        },
+        {
+          "title": "Mintlify",
+          "value": "mintlify"
+        },
+        {
+          "title": "Prisma",
+          "value": "prisma"
+        },
+        {
+          "title": "Clerk",
+          "value": "clerk"
+        },
+        {
+          "title": "ElevenLabs",
+          "value": "elevenlabs"
+        },
+        {
+          "title": "Resend",
+          "value": "resend"
+        },
+        {
+          "title": "Trigger.dev",
+          "value": "triggerdev"
+        },
+        {
+          "title": "Nuxt",
+          "value": "nuxt"
+        },
+        {
+          "title": "Browserbase",
+          "value": "browserbase"
+        },
+        {
+          "title": "Cloudflare",
+          "value": "cloudflare"
+        },
+        {
+          "title": "Gemini",
+          "value": "gemini"
+        },
+        {
+          "title": "Stripe",
+          "value": "stripe"
+        },
+        {
+          "title": "Firecrawl",
+          "value": "firecrawl"
+        },
+        {
+          "title": "Auth0",
+          "value": "auth0"
+        },
+        {
+          "title": "AWS",
+          "value": "aws"
+        },
+        {
+          "title": "Bitmap",
+          "value": "bitmap"
+        },
+        {
+          "title": "Noir",
+          "value": "noir"
+        },
+        {
+          "title": "Ice",
+          "value": "ice"
+        },
+        {
+          "title": "Sand",
+          "value": "sand"
+        },
+        {
+          "title": "Forest",
+          "value": "forest"
+        },
+        {
+          "title": "Mono",
+          "value": "mono"
+        },
+        {
+          "title": "Breeze",
+          "value": "breeze"
+        },
+        {
+          "title": "Candy",
+          "value": "candy"
+        },
+        {
+          "title": "Crimson",
+          "value": "crimson"
+        },
+        {
+          "title": "Falcon",
+          "value": "falcon"
+        },
+        {
+          "title": "Meadow",
+          "value": "meadow"
+        },
+        {
+          "title": "Midnight",
+          "value": "midnight"
+        },
+        {
+          "title": "Raindrop",
+          "value": "raindrop"
+        },
+        {
+          "title": "Sunset",
+          "value": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "padding",
+      "title": "Padding",
+      "type": "dropdown",
+      "required": false,
+      "description": "Default padding around your code in commands and AI tools",
+      "default": "64",
+      "data": [
+        {
+          "title": "16",
+          "value": "16"
+        },
+        {
+          "title": "32",
+          "value": "32"
+        },
+        {
+          "title": "64",
+          "value": "64"
+        },
+        {
+          "title": "128",
+          "value": "128"
+        }
+      ]
+    },
+    {
+      "name": "darkMode",
+      "title": "Dark Mode",
+      "type": "checkbox",
+      "description": "Use dark mode by default in commands and AI tools",
+      "required": false,
+      "default": true,
+      "label": "Enabled"
+    },
+    {
+      "name": "background",
+      "title": "Background",
+      "type": "checkbox",
+      "description": "Show the gradient background by default in commands and AI tools",
+      "required": false,
+      "default": true,
+      "label": "Enabled"
+    }
+  ],
+  "tools": [
+    {
+      "name": "create-code-image",
+      "title": "Create Code Image",
+      "description": "Create and optionally open a ray.so editor link for code, using saved image defaults and optional overrides. Export the image from the editor.",
+      "instructions": "Create a ray.so editor link using saved defaults and optional overrides. This does not export an image file.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Code to display. Preserve the user's code and whitespace unless they ask for changes."
+          },
+          "title": {
+            "type": "string",
+            "description": "Optional filename or title displayed above the code."
+          },
+          "theme": {
+            "type": "string",
+            "description": "Theme ID from get-image-options. Omit to use the user's saved default."
+          },
+          "padding": {
+            "type": "number",
+            "description": "Padding in pixels: 16, 32, 64, or 128. Omit to use the user's saved default."
+          },
+          "darkMode": {
+            "type": "boolean",
+            "description": "Omit to use the user's saved default. False selects light mode."
+          },
+          "background": {
+            "type": "boolean",
+            "description": "Omit to use the user's saved default. False removes the gradient background."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language ID from get-image-options. Omit to auto-detect the language."
+          },
+          "openInBrowser": {
+            "type": "boolean",
+            "description": "Open the editor in the browser. Defaults to true; set false when the user only wants a link."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "get-image-options",
+      "title": "Get Image Options",
+      "description": "List current ray.so themes, languages, padding options, and the user's saved image defaults.",
+      "instructions": "List current ray.so image options and the user's saved defaults without changing them.",
+      "confirmation": false
+    }
+  ],
+  "ai": {
+    "instructions": "Use create-code-image to prepare code images in ray.so. Preserve the supplied code exactly\nunless the user asks to change it. If no code is available in the request or conversation,\nask for it instead of inventing a snippet.\nOmit theme, padding, darkMode, and background unless the user explicitly requests overrides;\nthe tool reads the user's saved defaults. Overrides do not change saved preferences.\nUse get-image-options when the user asks about available settings or their defaults, or\nwhen you need to look up an unfamiliar theme or language ID. Do not fetch options merely\nto create a snippet with defaults. Omit language to auto-detect it.\nThe creation tool opens the browser by default. Set openInBrowser to false if the user\nonly wants a link or asks not to open the browser.\nReturn the tool's exact URL as a Markdown link. This is a ray.so editor link, not an\nexported image or a hosted PNG. Tell the user to export the image in the editor.\nOnly say the editor was opened when openedInBrowser is true. Never claim an image was\nsaved, copied, downloaded, or exported by these tools.\n",
+    "evals": [
+      {
+        "input": "@ray-so Create an image of this code using my saved defaults: console.log('Hello, world!')",
+        "mocks": {
+          "create-code-image": {
+            "url": "https://ray.so/#theme=candy&background=true&darkMode=true&padding=64&code=Y29uc29sZS5sb2coJ0hlbGxvLCB3b3JsZCEnKQ&title=Untitled+1&language=auto",
+            "title": "Untitled 1",
+            "settings": {
+              "theme": "candy",
+              "padding": "64",
+              "darkMode": true,
+              "background": true,
+              "language": "auto"
+            },
+            "openedInBrowser": true,
+            "imageExported": false
+          }
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "create-code-image",
+              "arguments": {
+                "code": "console.log('Hello, world!')"
+              }
+            }
+          },
+          {
+            "not": {
+              "callsTool": "get-image-options"
+            }
+          },
+          {
+            "includes": "https://ray.so/"
+          },
+          {
+            "includes": "export"
+          }
+        ]
+      },
+      {
+        "input": "@ray-so Create only a link for print('Hello') using theme ID noir, light mode, no background, and 32px padding. Do not open the browser.",
+        "mocks": {
+          "create-code-image": {
+            "url": "https://ray.so/#theme=noir&background=false&darkMode=false&padding=32&code=cHJpbnQoJ0hlbGxvJyk&title=Untitled+1&language=auto",
+            "title": "Untitled 1",
+            "settings": {
+              "theme": "noir",
+              "padding": "32",
+              "darkMode": false,
+              "background": false,
+              "language": "auto"
+            },
+            "openedInBrowser": false,
+            "imageExported": false
+          }
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "create-code-image",
+              "arguments": {
+                "code": "print('Hello')",
+                "theme": "noir",
+                "padding": 32,
+                "darkMode": false,
+                "background": false,
+                "openInBrowser": false
+              }
+            }
+          },
+          {
+            "includes": "https://ray.so/"
+          },
+          {
+            "includes": "export"
+          }
+        ]
+      },
+      {
+        "input": "@ray-so What themes, languages, and padding can I use, and what are my saved defaults?",
+        "mocks": {
+          "get-image-options": {
+            "defaults": {
+              "theme": "candy",
+              "padding": 64,
+              "darkMode": true,
+              "background": true,
+              "language": "auto"
+            },
+            "themes": [
+              {
+                "id": "candy",
+                "name": "Candy"
+              },
+              {
+                "id": "noir",
+                "name": "Noir"
+              }
+            ],
+            "languages": [
+              {
+                "id": "auto",
+                "name": "Auto-Detect"
+              },
+              {
+                "id": "typescript",
+                "name": "TypeScript"
+              }
+            ],
+            "padding": [
+              16,
+              32,
+              64,
+              128
+            ]
+          }
+        },
+        "expected": [
+          {
+            "callsTool": "get-image-options"
+          },
+          {
+            "includes": "Candy"
+          },
+          {
+            "includes": "TypeScript"
+          },
+          {
+            "includes": "64"
+          }
+        ]
+      }
+    ]
+  }
 }
