@@ -1,0 +1,1 @@
+sites/myvgc	git@github.com:jobanmendpara/myvgc

@@ -19,7 +19,7 @@ audit_repos() {
   while IFS= read -r -d '' g; do
     r=$(dirname "$g"); rel=${r#"$DEV_DIR"/}
     remote=$(git -C "$r" remote get-url origin 2>/dev/null || true); remote=${remote:-NONE}
-    branch=$(git -C "$r" rev-parse --abbrev-ref HEAD 2>/dev/null || echo '?')
+    if git -C "$r" rev-parse --verify -q HEAD >/dev/null 2>&1; then branch=$(git -C "$r" rev-parse --abbrev-ref HEAD); else branch='(no commits)'; fi
     dirty=$(git -C "$r" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
     unpushed=$(git -C "$r" log --branches --not --remotes --oneline 2>/dev/null | wc -l | tr -d ' ')
     stashes=$(git -C "$r" stash list 2>/dev/null | wc -l | tr -d ' ')
@@ -29,6 +29,7 @@ audit_repos() {
     if [ "$remote" = NONE ]; then note "WARN: $rel has no remote: push it somewhere before the wipe"; fi
     if [ "$unpushed" != 0 ]; then note "WARN: $rel has $unpushed unpushed commit(s)"; fi
     if [ "$dirty" != 0 ]; then note "WARN: $rel has $dirty uncommitted change(s)"; fi
+    if [ "$branch" = "(no commits)" ]; then note "WARN: $rel has no commits yet"; fi
     if [ "$stashes" != 0 ]; then note "WARN: $rel has $stashes stash(es)"; fi
   done >> "$f"
 }
@@ -58,7 +59,7 @@ audit_dotfiles() {
   [ -d "$DOTFILES_DIR" ] || { note "WARN: $DOTFILES_DIR not found"; return; }
   for e in "$DOTFILES_DIR"/* "$DOTFILES_DIR"/.[!.]*; do
     [ -e "$e" ] || [ -L "$e" ] || continue
-    case "$(basename "$e")" in .git) continue ;; esac
+    case "$(basename "$e")" in .git|.DS_Store|mac-migration) continue ;; esac
     if [ -L "$e" ]; then t=symlink; elif [ -d "$e" ]; then t=package; else t=file; fi
     printf 'keep\t%s\t%s\n' "$(basename "$e")" "$t" >> "$f"
   done
@@ -78,7 +79,7 @@ audit_brew() {
   local f="$OUT/brew.tsv" tmp n kind d
   printf 'decision\ttype\tkind\tname\tdescription\n' > "$f"
   have brew || { note "WARN: brew not found, skipping"; return; }
-  brew bundle dump --force --describe --file="$OUT/Brewfile.raw" >/dev/null 2>&1 || note "WARN: brew bundle dump failed"
+  brew bundle dump --force --file="$OUT/Brewfile.raw" >/dev/null 2>&1 || note "WARN: brew bundle dump failed"
   tmp=$(mktemp); trap 'rm -f "$tmp" "$tmp.leaves"' RETURN
   brew leaves > "$tmp.leaves"
   { brew desc $(brew list --formula -1) ; brew desc --cask $(brew list --cask -1); } > "$tmp" 2>/dev/null || true

@@ -1,20 +1,82 @@
+tap "1password/tap"
+tap "anomalyco/tap"
+tap "asmvik/formulae"
+tap "cormacrelf/tap"
+tap "felixkratz/formulae"
+tap "libsql/sqld"
+tap "mongodb/brew"
+tap "nikitabobko/tap"
+tap "planetscale/tap"
+tap "romkatv/powerlevel10k"
+tap "supabase/tap"
+tap "tursodatabase/tap"
+tap "wezterm/wezterm"
+brew "autoconf-archive"
+brew "automake"
 brew "bat"
+brew "btop"
+brew "ccache"
+brew "cmake"
 brew "coreutils"
+brew "entr"
+brew "eza"
+brew "fb303"
+brew "fontforge"
 brew "fzf"
+brew "gh"
 brew "git"
-brew "unbound"
-brew "gnutls"
+brew "gnu-sed"
 brew "gnupg"
+brew "go"
+brew "guile"
+brew "jq"
 brew "lazygit"
-brew "luv"
+brew "libfido2"
+brew "libzip"
+brew "lua"
 brew "make"
-brew "neovim", args: ["HEAD"]
+brew "mas"
+brew "nasm"
+brew "neovim"
+brew "ninja"
 brew "node"
+brew "opencode"
 brew "ripgrep"
+brew "rust"
 brew "stow"
-
+brew "trash-cli"
+brew "zoxide"
+cask "1password-cli"
+cask "aerospace"
 cask "busyCal"
 cask "busyContacts"
+cask "chromium"
+cask "claude-code"
+cask "docker-desktop"
+cask "font-jetbrains-mono-nerd-font"
+cask "font-ubuntu-mono-nerd-font"
+cask "font-ubuntu-nerd-font"
+cask "jordanbaird-ice"
+cask "kitty"
+cask "krita"
+cask "overkill"
 cask "raycast"
+cask "stats"
+cask "tailscale-app"
 cask "wezterm"
 cask "zen"
+mas "1Password for Safari", id: 1569813296
+mas "Amphetamine", id: 937984704
+mas "Capital One Shopping", id: 1477110326
+mas "Developer", id: 640199958
+mas "Dropover", id: 1355679052
+mas "GarageBand", id: 682658836
+mas "GoodTask", id: 1143437985
+mas "iMovie", id: 408981434
+mas "Keynote", id: 409183694
+mas "Kindle", id: 302584613
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "Paprika Recipe Manager 3", id: 1303222628
+mas "Slack", id: 803453959
+mas "Xcode", id: 497799835
