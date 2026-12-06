@@ -1,0 +1,200 @@
+tap "1password/tap"
+tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
+tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
+tap "cormacrelf/tap"
+tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
+tap "homebrew/bundle"
+tap "homebrew/cask-fonts"
+tap "homebrew/services"
+tap "libsql/sqld"
+tap "mongodb/brew"
+tap "nikitabobko/tap"
+tap "planetscale/tap"
+tap "romkatv/powerlevel10k"
+tap "supabase/tap"
+tap "tursodatabase/tap"
+tap "wezterm/wezterm", "https://github.com/wezterm/homebrew-wezterm.git"
+# Automatic configure script builder
+brew "autoconf"
+# Collection of over 500 reusable autoconf macros
+brew "autoconf-archive"
+# Tool for generating GNU Standards-compliant Makefiles
+brew "automake"
+# C library of Git core methods that is re-entrant and linkable
+brew "libgit2"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Collection of portable C++ source libraries
+brew "boost"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Core application library for C
+brew "glib"
+# Object-file caching compiler wrapper
+brew "ccache"
+# Cross-platform make
+brew "cmake"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Run arbitrary commands when files change
+brew "entr"
+# Modern, maintained replacement for ls
+brew "eza"
+# Collection of reusable C++ library artifacts developed at Facebook
+brew "folly"
+# C++14 implementation of the TLS-1.3 standard
+brew "fizz"
+# Modular, composable client/server abstractions framework
+brew "wangle"
+# Facebook's branch of Apache Thrift, including a new C++ server
+brew "fbthrift"
+# Thrift functions for querying information from a service
+brew "fb303"
+# TIFF library and utilities
+brew "libtiff"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.11"
+# Command-line outline and bitmap font editor/converter
+brew "fontforge"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# GNU implementation of the famous stream editor
+brew "gnu-sed"
+# Validating, recursive, caching DNS resolver
+brew "unbound"
+# GNU Transport Layer Security (TLS) Library
+brew "gnutls"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# GNU Ubiquitous Intelligent Language for Extensions
+brew "guile"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Provides library functionality for FIDO U2F & FIDO 2.0, including USB
+brew "libfido2"
+# C library for reading, creating, and modifying zip archives
+brew "libzip"
+# Powerful, lightweight programming language
+brew "lua"
+# Just-In-Time Compiler (JIT) for the Lua programming language
+brew "luajit"
+# Bare libuv bindings for lua
+brew "luv"
+# Utility for directing compilation
+brew "make"
+# Mac App Store command-line interface
+brew "mas"
+# Netwide Assembler (NASM) is an 80x86 assembler
+brew "nasm"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Small build system for use with gyp or CMake
+brew "ninja"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# AI coding agent, built for the terminal
+brew "opencode", link: false
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Safe, concurrent, practical language
+brew "rust"
+# Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "stow"
+# Command-line interface to the freedesktop.org trashcan
+brew "trash-cli", link: true
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
+# A window border system for macOS
+brew "felixkratz/formulae/borders"
+# Command-line interface for 1Password
+cask "1password-cli"
+# AeroSpace is an i3-like tiling window manager for macOS
+cask "nikitabobko/tap/aerospace", trusted: true
+# Free and open-source web browser
+cask "chromium"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+cask "fig"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
+# Ubuntu Mono patched with Nerd Fonts developer icons
+cask "font-ubuntu-mono-nerd-font"
+# Ubuntu patched with Nerd Fonts developer icons
+cask "font-ubuntu-nerd-font"
+# Menu bar manager
+cask "jordanbaird-ice"
+# GPU-based terminal emulator
+cask "kitty"
+# Free and open-source painting and sketching program
+cask "krita"
+cask "overkill"
+# System monitor for the menu bar
+cask "stats"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
+# GPU-accelerated cross-platform terminal emulator and multiplexer
+cask "wezterm"
+mas "1Password for Safari", id: 1569813296
+mas "Amphetamine", id: 937984704
+mas "Capital One Shopping", id: 1477110326
+mas "Developer", id: 640199958
+mas "Dropover", id: 1355679052
+mas "GarageBand", id: 682658836
+mas "GoodTask", id: 1143437985
+mas "iMovie", id: 408981434
+mas "Keynote", id: 409183694
+mas "Kindle", id: 302584613
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "Paprika Recipe Manager 3", id: 1303222628
+mas "Slack", id: 803453959
+mas "Xcode", id: 497799835
+vscode "bodil.file-browser"
+vscode "catppuccin.catppuccin-vsc"
+vscode "christian-kohler.path-intellisense"
+vscode "golang.go"
+vscode "jacobdufault.fuzzy-search"
+vscode "joel-harkes.emlviewer"
+vscode "kahole.magit"
+vscode "linusu.auto-dark-mode"
+vscode "mattpocock.ts-error-translator"
+vscode "mechatroner.rainbow-csv"
+vscode "ms-dotnettools.csharp"
+vscode "ms-dotnettools.vscode-dotnet-runtime"
+vscode "ms-vscode.live-server"
+vscode "pkief.material-icon-theme"
+vscode "sumneko.lua"
+vscode "visualstudioexptteam.intellicode-api-usage-examples"
+vscode "visualstudioexptteam.vscodeintellicode"
+vscode "vscodevim.vim"
+vscode "vspacecode.vspacecode"
+vscode "vspacecode.whichkey"
+vscode "vue.volar"
+go "github.com/go-delve/delve/cmd/dlv"
+go "github.com/davidrjenni/reftools/cmd/fillswitch"
+go "github.com/abice/go-enum"
+go "golang.org/x/tools/cmd/goimports"
+go "github.com/segmentio/golines"
+go "golang.org/x/tools/cmd/gonew"
+go "golang.org/x/tools/gopls"
+go "golang.org/x/tools/cmd/gorename"
+go "github.com/tmc/json-to-struct"
+go "github.com/cespare/reflex"
+go "honnef.co/go/tools/cmd/staticcheck"
+npm "corepack"
