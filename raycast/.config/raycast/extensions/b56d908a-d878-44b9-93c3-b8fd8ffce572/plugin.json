@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "urban-dictionary",
+  "description": "Look up slang words and phrases on Urban Dictionary and read their definitions.",
+  "author": {
+    "name": "pernielsentikaer"
+  },
+  "license": "MIT"
+}

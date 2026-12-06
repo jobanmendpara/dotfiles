@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "coffee",
   "title": "Coffee",
-  "description": "Prevent the sleep function on your computer",
+  "description": "Keep your computer awake and prevent sleep for a set time, until a time, while an app runs, or on a schedule, with menu bar status. Like caffeinate.",
   "icon": "logo.png",
   "author": "mooxl",
   "contributors": [
@@ -21,7 +21,8 @@
     "aditi_bhagat",
     "muhammadrizo",
     "aaronjensen",
-    "dmitri_moscoglo"
+    "dmitri_moscoglo",
+    "ryan_el_ghoul"
   ],
   "pastContributors": [
     "Visual-Studio-Coder"
@@ -377,6 +378,14 @@
       "label": "Prevent display sleep"
     },
     {
+      "name": "allowScreenSaver",
+      "description": "Start the screen saver after the delay set in System Settings > Lock Screen, even though the display is kept awake. Only applies with Prevent display sleep. This option is not supported on Windows and will have no effect",
+      "type": "checkbox",
+      "required": false,
+      "default": false,
+      "label": "Allow screen saver"
+    },
+    {
       "name": "preventSystem",
       "description": "Prevent the system from sleeping",
       "type": "checkbox",
@@ -466,7 +475,7 @@
     "publish": "npx @raycast/api@latest publish"
   },
   "ai": {
-    "instructions": "Help users manage Coffee's sleep prevention (caffeination).\nDistinguish Coffee-managed sessions from external caffeination. Starting or stopping Coffee leaves external processes untouched.\nIf external activity remains after Coffee stops, say so. Never claim all sleep prevention is disabled from Coffee's status alone.\nExternal sleep prevention is not monitored on Windows.\n\nCheck the current status with check-caffeination-status before starting or stopping caffeination. Status-only questions need no other tool.\n\nTool selection guide:\n- User wants indefinite caffeination → use caffeinate\n- User specifies a duration → use caffeinate-for\n- User specifies an end date or time → use caffeinate-until with an ISO 8601 date and time, including the local UTC offset when known\n- User wants to caffeinate while an app runs → use caffeinate-while-app-is-running\n- User wants to create or replace recurring schedules → use schedule-caffeination\n- User wants to see recurring schedules → use list-caffeination-schedules\n- User wants to pause, resume, or delete a recurring schedule → call list-caffeination-schedules first, then use manage-caffeination-schedule with the matching day\n- User wants to stop caffeination → use decaffeinate. Interrupting a running schedule pauses it until resumed; mention that when it happens\n\nWhen confirming actions, mention the specific duration, end time, application, or schedule as applicable.\n",
+    "instructions": "Help users manage Coffee's sleep prevention (caffeination).\nDistinguish Coffee-managed sessions from external caffeination. Starting or stopping Coffee leaves external processes untouched.\nIf external activity remains after Coffee stops, say so. Never claim all sleep prevention is disabled from Coffee's status alone.\nExternal sleep prevention is not monitored on Windows.\n\nCheck the current status with check-caffeination-status before starting or stopping caffeination. Status-only questions need no other tool.\n\nTool selection guide:\n- User wants indefinite caffeination → use caffeinate\n- User specifies a duration → use caffeinate-for\n- User specifies an end date or time → use caffeinate-until with an ISO 8601 date and time, including the local UTC offset when known\n- User wants to caffeinate while an app runs → use caffeinate-while-app-is-running\n- User wants to create or replace recurring schedules → use schedule-caffeination\n- User wants to see recurring schedules → use list-caffeination-schedules\n- User wants to pause, resume, or delete a recurring schedule → call list-caffeination-schedules first, then use manage-caffeination-schedule with the matching day\n- User wants to stop caffeination → use decaffeinate. Interrupting a running schedule pauses it until resumed; mention that when it happens\n\nWhen confirming actions, mention the specific duration, end time, application, or schedule as applicable.\nIf a tool says Coffee isn't keeping the computer awake, tell the user why instead of saying it will stay awake.\n",
     "evals": [
       {
         "input": "@coffee keep my computer awake for 2 hours",
@@ -619,6 +628,25 @@
           },
           {
             "meetsCriteria": "Confirms that computer will stay awake"
+          }
+        ]
+      },
+      {
+        "input": "@coffee keep my Mac awake",
+        "usedAsExample": false,
+        "mocks": {
+          "check-caffeination-status": "Coffee is inactive; no caffeinate processes were detected",
+          "caffeinate": "Coffee is active until you manually disable it, but it isn't keeping your Mac awake because Prevent display sleep and Prevent system sleep are off for this session"
+        },
+        "expected": [
+          {
+            "callsTool": "check-caffeination-status"
+          },
+          {
+            "callsTool": "caffeinate"
+          },
+          {
+            "meetsCriteria": "Says Coffee isn't keeping the Mac awake because Prevent display sleep and Prevent system sleep are off, instead of saying it will stay awake"
           }
         ]
       },

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "raytyping",
-  "description": "This extension inspired by monkeytype. For developer who loves typing keyboard and measure their speed of typing skill",
+  "description": "Test your typing speed in words per minute (WPM) with a Monkeytype-style typing test.",
   "author": {
     "name": "louishuyng"
   },

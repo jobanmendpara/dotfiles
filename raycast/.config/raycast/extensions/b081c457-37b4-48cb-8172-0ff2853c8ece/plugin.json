@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "http-status-codes",
+  "description": "Look up HTTP status codes by code or description, read the docs, and see cat or dog images for each code.",
+  "author": {
+    "name": "Alex_"
+  },
+  "license": "MIT"
+}

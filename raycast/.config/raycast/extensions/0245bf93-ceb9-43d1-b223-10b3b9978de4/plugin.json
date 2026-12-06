@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "amphetamine",
-  "description": "Control Amphetamine sleep sessions from Raycast",
+  "description": "Start and end Amphetamine sessions to keep your Mac awake, set a duration or end time, and check remaining session time.",
   "author": {
     "name": "gstvds"
   },

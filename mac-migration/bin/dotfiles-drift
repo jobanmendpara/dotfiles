@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Reports what is installed but not in the lists. Changes nothing.
+set -euo pipefail
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
+BF="$DOTFILES_DIR/homebrew/Brewfile"
+echo "== Homebrew: installed but not in Brewfile (leaves and casks) =="
+brew bundle cleanup --file="$BF" || true
+if command -v mas >/dev/null; then
+  echo "== App Store apps not in Brewfile =="
+  mas list | awk '{print $1}' | while read -r id; do
+    grep -q "id: $id" "$BF" || mas list | awk -v i="$id" '$1==i'
+  done
+fi
+echo "Add anything you want with brewadd / caskadd / masadd, or uninstall it."

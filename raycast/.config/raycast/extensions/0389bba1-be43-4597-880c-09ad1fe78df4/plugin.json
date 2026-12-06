@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "unicode-symbols",
+  "description": "Search Unicode 17 symbols and special characters by name, such as arrows and math symbols, and copy or paste them.",
+  "author": {
+    "name": "mmazzarolo"
+  },
+  "license": "MIT"
+}

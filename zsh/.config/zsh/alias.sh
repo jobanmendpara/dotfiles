@@ -2,6 +2,7 @@ alias rm=trash
 alias v="NVIM_APPNAME=nvim nvim"
 alias lv="NVIM_APPNAME=LazyVim nvim"
 alias oc="opencode"
+alias cc="claude"
 alias ls="eza -a -1 -l -F --icons --group-directories-first"
 alias ..="cd .."
 alias unstow="stow -D"
