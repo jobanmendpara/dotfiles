@@ -1,7 +1,7 @@
 # Fresh install plan: M1 MacBook Pro (wipe + restore)
 
 ## Context
-The Mac has accumulated bloat. The goal is to erase it and reinstall macOS, keeping `~/Developer`, `~/dotfiles`, Raycast, Homebrew packages, SSH/GPG keys and git config, Mac App Store apps, and macOS defaults/Dock settings. Code lives in git remotes and the dotfiles repo, and secrets (SSH/GPG keys, `.env` files) live in 1Password. The earlier scripts and app list were not preserved, so they are rewritten here. Nothing runs until you approve.
+The Mac has accumulated bloat. The goal is to erase it and reinstall macOS, keeping `~/Developer`, `~/dotfiles`, Raycast, Homebrew packages, SSH keys and git config, Mac App Store apps, and macOS defaults/Dock settings. Code lives in git remotes and the dotfiles repo, and secrets (SSH keys, `.env` files) live in 1Password. The earlier scripts and app list were not preserved, so they are rewritten here. Nothing runs until you approve.
 
 ## Decisions
 - Full wipe and restore.
@@ -18,7 +18,7 @@ How to use this: tick `[x]` as you finish a step and add anything worth remember
 - **Old `install.sh`:** replaced by the new one (git history keeps the old one). Nothing from it is reused.
 - **nvim submodule:** `.gitmodules` maps `nvim/.config/nvim` to `git@github.com:jobanmendpara/nvim.git`. `install.sh` runs `git submodule update --init nvim/.config/nvim` before stowing `nvim`. Before the wipe, confirm that submodule has nothing unpushed.
 - **Dotfiles repo is dirty:** 228 uncommitted changes (including deleted Karabiner backups). Step 4 means reviewing, committing what you want and pushing before the wipe.
-- **Tools:** `brew`, `op`, `gpg` and `stow` are installed. `mas` is missing, so `brew install mas` is needed before the App Store export (a change on your Mac; needs your OK).
+- **Tools:** `brew`, `op` and `stow` are installed. `mas` is missing, so `brew install mas` is needed before the App Store export (a change on your Mac; needs your OK).
 - **Scope of Mac access:** only `~/dotfiles` is shared. `~/Developer` and other paths are read through that folder's permission rules and may prompt; `backup.sh` output goes to a temp folder, not into your repo.
 
 ## Checklist
@@ -49,11 +49,11 @@ How to use this: tick `[x]` as you finish a step and add anything worth remember
 |---|------|------|-------|
 | 14 | [ ] | Push every repo and the dotfiles repo; fix repos with no remote or unpushed commits | |
 | 15 | [ ] | SSH keys into 1Password (SSH Key items), enable the 1Password SSH agent | Keys then never need to sit on disk. |
-| 16 | [ ] | GPG: `gpg --export-secret-keys --armor` and `--export-ownertrust`, saved as 1Password Documents | |
+| 16 | [ ] | ~~GPG export~~ n/a: no GPG key exists | No secret keys on this Mac, so nothing to back up. |
 | 17 | [ ] | `.env*` and other secrets: one 1Password Document per file, named `<repo>/<filename>` | Same rule: kept unless you mark `drop`. Names let them restore to the right folder. |
 | 18 | [ ] | Non-secret leftovers (`.rayconfig`, approved local files) into a plain archive in cloud storage or on another device | `~/.gitconfig` is not secret; it lives in the dotfiles repo. |
 | 19 | [ ] | Verify: clone dotfiles to a scratch dir and run `brew bundle check` | |
-| 20 | [ ] | Verify: each 1Password item opens, and the GPG export re-imports into a throwaway `GNUPGHOME` | |
+| 20 | [ ] | Verify: each 1Password item opens (SSH keys, `sites/myvgc/.env`) | |
 | 21 | [ ] | Verify: every Developer repo is pushed | |
 | 22 | [ ] | Confirm you can sign in to 1Password after the wipe (second synced device, or Secret Key and account password in hand) | Without this the secrets are unreachable. |
 
@@ -73,10 +73,10 @@ How to use this: tick `[x]` as you finish a step and add anything worth remember
 | # | Done | Step | Notes |
 |---|------|------|-------|
 | 27 | [ ] | Run `install.sh`: Xcode CLT, Homebrew, `brew bundle` from the `Brewfile`, clone dotfiles and symlink per `dotfiles.manifest`, run `macos.sh`, restart Dock and Finder | Idempotent, safe to re-run. `--check` does a dry run. |
-| 28 | [ ] | Run `restore-secrets.sh`: enable the 1Password SSH agent, import GPG with `gpg --import` and `--import-ownertrust`, restore `.env` files with `chmod 600` | Uses the `op` CLI. Never prints secret values. Fetches only items listed in `secrets.manifest`. |
+| 28 | [ ] | Run `restore-secrets.sh`: enable the 1Password SSH agent, restore `.env` files with `chmod 600` | Uses the `op` CLI. Never prints secret values. Fetches only items listed in `secrets.manifest`. |
 | 29 | [ ] | Run `clone-developer.sh` to clone every repo in `repos.txt` into `~/Developer` | |
 | 30 | [ ] | Import the Raycast `.rayconfig` | |
-| 31 | [ ] | Verify: `brew bundle check`, `ssh -T git@github.com` via the 1Password agent, `gpg --list-secret-keys`, a restored `.env` in a sample repo, `git status` on a sample repo | |
+| 31 | [ ] | Verify: `brew bundle check`, `ssh -T git@github.com` via the 1Password agent, a restored `.env` in a sample repo, `git status` on a sample repo | |
 
 ### G. Keeping it maintainable
 | # | Done | Step | Notes |

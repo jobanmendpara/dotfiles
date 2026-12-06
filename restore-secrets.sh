@@ -5,7 +5,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 DEV_DIR="${DEV_DIR:-$HOME/Developer}"
-GPG_ITEMS="${GPG_ITEMS:-gpg-secret-keys.asc gpg-ownertrust.txt}"   # titles used in step 16
 command -v op >/dev/null || { echo "op not installed" >&2; exit 1; }
 op whoami >/dev/null 2>&1 || { echo "op is not signed in; open 1Password and enable CLI integration" >&2; exit 1; }
 
@@ -19,11 +18,6 @@ CFG
 fi
 chmod 600 ~/.ssh/config
 echo "  Turn on Settings > Developer > Use the SSH agent in 1Password if you haven't."
-
-echo "==> GPG"
-read -r key trust <<<"$GPG_ITEMS"
-op document get "$key" | gpg --batch --import
-op document get "$trust" | gpg --import-ownertrust
 
 echo "==> .env and other secret files"
 while IFS=$'\t' read -r path item || [ -n "${path:-}" ]; do

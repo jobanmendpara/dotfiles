@@ -8,7 +8,7 @@ Follow `CHECKLIST.md` in order. Tick steps and add notes as you go, then hand it
 | `backup.sh` | before wipe | Read-only audit. Writes `review/*.tsv`, every row `keep`. Changes nothing. |
 | `approve.sh` | before wipe, once | Builds `homebrew/Brewfile`, `repos.txt`, `dotfiles.manifest`, `secrets.manifest` from your reviewed lists. Only rows marked `drop` are left out; blank or mistyped values are kept and warned about. Rows left out go in `dropped.txt`. Refuses to overwrite existing output unless `FORCE=1`. |
 | `install.sh` | new Mac | Xcode CLT, Homebrew, `brew bundle` from `homebrew/Brewfile`, submodules, `stow` of each package in `dotfiles.manifest`, `macos.sh`. Re-runnable. `--check` is a dry run. Replaces the old `install.sh`. |
-| `restore-secrets.sh` | new Mac | 1Password SSH agent config, GPG import, `.env` files, via `op`. Prints no secret values. |
+| `restore-secrets.sh` | new Mac | 1Password SSH agent config, `.env` files, via `op`. Prints no secret values. |
 | `clone-developer.sh` | new Mac | Clones every repo in `repos.txt` into `~/Developer`. |
 | `macos.sh` | via install.sh | Dock/Finder/keyboard defaults. Edit to match `review/defaults.txt`. |
 | `bin/dotfiles-drift` | monthly | Lists installed apps that aren't in the Brewfile. |
