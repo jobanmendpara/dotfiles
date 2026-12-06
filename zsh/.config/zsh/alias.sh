@@ -23,15 +23,6 @@ function mkcd() {
   fi
 }
 
-function e() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-	yazi "$@" --cwd-file="$tmp"
-	if cwd="$(cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-		cd -- "$cwd"
-	fi
-	rm -f -- "$tmp"
-}
-
 function ft() {
   RG_PREFIX="rg --hidden --column --line-number --no-heading --color=always --smart-case "
   INITIAL_QUERY="${*:-}"
