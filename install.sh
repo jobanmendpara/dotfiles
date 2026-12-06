@@ -27,7 +27,7 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 if [ $CHECK = 1 ]; then
-  say "brew bundle check"; brew bundle check --file=homebrew/Brewfile --verbose || true
+  say "brew bundle check"; brew bundle check --no-upgrade --file=homebrew/Brewfile --verbose || true
 else
   say "brew bundle"; brew bundle --file=homebrew/Brewfile
 fi
@@ -49,7 +49,7 @@ while IFS= read -r pkg || [ -n "$pkg" ]; do
   [ -d "$pkg" ] || continue                       # files listed in the manifest are not packages
   case " $STOW_SKIP " in *" $pkg "*) continue ;; esac
   if [ $CHECK = 1 ]; then
-    stow -n -v -d . -t "$HOME" --restow "$pkg" 2>&1 | grep -Ei 'LINK|conflict|existing target|ERROR' || true
+    stow -n -v -d . -t "$HOME" --restow "$pkg" 2>&1 | grep -Ei 'conflict|existing target|ERROR' || true
   elif stow -v -d . -t "$HOME" --restow "$pkg"; then echo "  stowed $pkg"
   else echo "  FAILED: $pkg (move the conflicting file aside, then re-run)"; FAILED="$FAILED $pkg"; fi
 done < dotfiles.manifest
