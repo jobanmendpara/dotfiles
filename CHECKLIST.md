@@ -13,11 +13,10 @@ The Mac has accumulated bloat. The goal is to erase it and reinstall macOS, keep
 How to use this: tick `[x]` as you finish a step and add anything worth remembering to the Notes column. The updated copy is what you hand back at step 23.
 
 ## Adjustments after attaching the Mac (read-only look, nothing changed yet)
-- **Stow layout:** `~/dotfiles` is a GNU Stow repo (packages: aerospace, borders, git, homebrew, karabiner, lazygit, ni, nvim, raycast, sketchybar, wezterm, yazi, zsh). `dotfiles.manifest` becomes a list of stow package names; `install.sh` runs `stow <package>` for each instead of symlinking paths.
+- **Stow layout:** `~/dotfiles` is a GNU Stow repo (packages: aerospace, git, homebrew, karabiner, lazygit, nvim, raycast, zsh). `dotfiles.manifest` becomes a list of stow package names; `install.sh` runs `stow <package>` for each instead of symlinking paths.
 - **Brewfile location:** `homebrew/Brewfile` (currently 20 lines). `approve.sh` writes the approved Brewfile there, `install.sh` and `brewadd`/`dotfiles-drift` read it from there. You'll update it before the wipe via the review lists.
 - **Old `install.sh`:** replaced by the new one (git history keeps the old one). Nothing from it is reused.
 - **nvim submodule:** `.gitmodules` maps `nvim/.config/nvim` to `git@github.com:jobanmendpara/nvim.git`. `install.sh` runs `git submodule update --init nvim/.config/nvim` before stowing `nvim`. Before the wipe, confirm that submodule has nothing unpushed.
-- **Broken gitlink:** the index records `yazi/.config/yazi/plugins` as a submodule with no `.gitmodules` entry, so `git submodule status` fails. Fix before the wipe (add the missing entry or remove the gitlink), or restore will fail on `git submodule update`.
 - **Dotfiles repo is dirty:** 228 uncommitted changes (including deleted Karabiner backups). Step 4 means reviewing, committing what you want and pushing before the wipe.
 - **Tools:** `brew`, `op`, `gpg` and `stow` are installed. `mas` is missing, so `brew install mas` is needed before the App Store export (a change on your Mac; needs your OK).
 - **Scope of Mac access:** only `~/dotfiles` is shared. `~/Developer` and other paths are read through that folder's permission rules and may prompt; `backup.sh` output goes to a temp folder, not into your repo.
