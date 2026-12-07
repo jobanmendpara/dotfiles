@@ -73,8 +73,8 @@ How to use this: tick `[x]` as you finish a step and add anything worth remember
 ### F. Restore
 | # | Done | Step | Notes |
 |---|------|------|-------|
-| 27 | [ ] | Run `install.sh`: Xcode CLT, Homebrew, `brew bundle` from the `Brewfile`, clone dotfiles and symlink per `dotfiles.manifest`, run `macos.sh`, restart Dock and Finder | Idempotent, safe to re-run. `--check` does a dry run. |
-| 28 | [ ] | Run `restore-secrets.sh`: enable the 1Password SSH agent, restore `.env` files with `chmod 600` | Uses the `op` CLI. Never prints secret values. Fetches only items listed in `secrets.manifest`. |
+| 27 | [ ] | Run `install.sh`: Xcode CLT, Homebrew, `brew bundle` from the `Brewfile`, clone dotfiles and symlink per `dotfiles.manifest`, run `macos.sh`, restart Dock and Finder | Idempotent, safe to re-run. `--check` does a dry run (stops at `Homebrew: MISSING` on a blank Mac). First `sudo xcodebuild -license accept` and `brew trust nikitabobko/tap`. See README, Setting up a new Mac. |
+| 28 | [ ] | Run `restore-secrets.sh`: enable the 1Password SSH agent, restore `.env` files with `chmod 600` | Run `op signin` first, then `op whoami`. Uses the `op` CLI. Never prints secret values. Fetches only items listed in `secrets.manifest`. |
 | 29 | [ ] | Run `clone-developer.sh` to clone every repo in `repos.txt` into `~/Developer` | |
 | 29a | [ ] | Restore the myvgc database: start Docker Desktop, `db` up, `pg_restore` the dump (after `.env` is back, same `POSTGRES_PASSWORD`), then run migrations | Needs steps 28 and 29 first. |
 | 30 | [ ] | Import the Raycast `.rayconfig` | |

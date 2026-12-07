@@ -17,13 +17,19 @@ Follow `CHECKLIST.md` in order. Tick steps and add notes as you go, then hand it
 ## Move into the dotfiles repo
 `~/dotfiles` is a Stow repo, so each top-level folder is a package. `approve.sh` writes `out/homebrew/Brewfile`, so copying `out/*` into `~/dotfiles` updates `homebrew/Brewfile` in place. Copy the scripts next to it (this replaces the old `install.sh`; git history keeps it), then commit and push. `dotfiles.manifest` lists package names; entries that aren't folders are ignored. `homebrew` is not stowed (set `STOW_SKIP` to change that).
 
-The nvim submodule needs SSH access to GitHub, so on a new Mac run `restore-secrets.sh` before `install.sh` if the submodule step fails, then re-run `install.sh`.
+The nvim submodule needs SSH access to GitHub. Cloning with `--recurse-submodules` over the 1Password agent (see below) fetches it up front.
 
 ## Setting up a new Mac
-1. Sign in to the App Store. Install 1Password and sign in.
-2. `git clone <your dotfiles remote> ~/dotfiles && cd ~/dotfiles && ./install.sh`
-3. `./restore-secrets.sh`, then `./clone-developer.sh`
-4. Import the Raycast `.rayconfig` by hand.
+Order learned on the real restore (Dec 2026). The app and SSH agent come first because everything else needs your GitHub key.
+1. Sign in to the App Store. Run `xcode-select --install`.
+2. Download the 1Password app by hand and sign in. It is not in the Brewfile: Homebrew cannot adopt it (macOS protects the app, `chgrp: Operation not permitted`). Settings > Developer: turn on **Integrate with 1Password CLI** and **Use the SSH agent**.
+3. Clone with the agent for that one command:
+   `SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" git clone --recurse-submodules git@github.com:jobanmendpara/dotfiles.git ~/dotfiles`
+4. In the same terminal, before the first run: `sudo xcodebuild -license accept` (Xcode comes from the App Store; until you accept, every `brew` build fails) and, in Homebrew 7, `brew trust nikitabobko/tap` (untrusted taps are refused). If `brew` is not found, run `eval "$(/opt/homebrew/bin/brew shellenv)"`.
+5. `cd ~/dotfiles && ./install.sh`. `--check` stops at "Homebrew: MISSING" on a blank Mac; that is normal. Re-run `install.sh` after any failure.
+6. In a new terminal tab: `op signin`, then `op whoami`, then `./restore-secrets.sh`, then `./clone-developer.sh`.
+7. Restore the myvgc database from the 1Password Document `myvgc-db-dump` (see the myvgc README, Backing up and restoring).
+8. Import the Raycast `.rayconfig` by hand (its password is in 1Password).
 
 ## Adding a program later
 `brewadd <name>` (or `caskadd`, `masadd`), then commit the Brewfile. Add `source ~/dotfiles/shell/brewadd.sh` and `~/dotfiles/bin` to your shell setup. Run `dotfiles-drift` now and then to catch anything installed without it.
