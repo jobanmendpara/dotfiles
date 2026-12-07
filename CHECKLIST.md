@@ -26,36 +26,37 @@ How to use this: tick `[x]` as you finish a step and add anything worth remember
 ### A. Audit (read-only, on the Mac)
 | # | Done | Step | Notes |
 |---|------|------|-------|
-| 1 | [ ] | Attach the Mac (Remote Control) or copy the scripts over | This container can't reach your Mac. Scripts are written here, then copied to the Mac or pushed to the dotfiles repo. |
-| 2 | [ ] | Run `backup.sh` audit: every repo under `~/Developer` gets `git status`, unpushed commits, stashes, remote present | Output is a report only. Nothing is changed. |
-| 3 | [ ] | List untracked and ignored files worth keeping (`.env*`, local DBs, certs) | Secrets go to 1Password; non-secret leftovers go in a plain archive. |
-| 4 | [ ] | Check `~/dotfiles` has a remote and is fully pushed | |
-| 5 | [ ] | Export raw inventories: `brew bundle dump --describe`, `mas list`, `defaults read` for Dock/Finder/keyboard/trackpad, Raycast export (`.rayconfig`) | Raw only. Nothing is installed from these automatically. |
+| 1 | [x] | Attach the Mac (Remote Control) or copy the scripts over | This container can't reach your Mac. Scripts are written here, then copied to the Mac or pushed to the dotfiles repo. |
+| 2 | [x] | Run `backup.sh` audit: every repo under `~/Developer` gets `git status`, unpushed commits, stashes, remote present | Output is a report only. Nothing is changed. |
+| 3 | [x] | List untracked and ignored files worth keeping (`.env*`, local DBs, certs) | Secrets go to 1Password; non-secret leftovers go in a plain archive. |
+| 4 | [x] | Check `~/dotfiles` has a remote and is fully pushed | |
+| 5 | [x] | Export raw inventories: `brew bundle dump --describe`, `mas list`, `defaults read` for Dock/Finder/keyboard/trackpad, Raycast export (`.rayconfig`) | Raw only. Nothing is installed from these automatically. |
 
 ### B. Human review gate (you approve every item)
 | # | Done | Step | Notes |
 |---|------|------|-------|
-| 6 | [ ] | `backup.sh` generates `review/repos.tsv`, `dotfiles.tsv`, `brew.tsv`, `appstore.tsv`, each row pre-filled `keep` | Columns: repos have path, remote, branch, dirty/unpushed, last commit, size. Brew has description and whether it's a dependency. |
-| 7 | [ ] | You review every repo and mark `drop` where wanted | Default keep. |
-| 8 | [ ] | You review every top-level file and folder in `~/dotfiles` (and anything symlinked into `$HOME`) | |
-| 9 | [ ] | You review every brew formula, cask and tap | Check the dependency column before dropping a formula. |
-| 10 | [ ] | You review every Mac App Store app | |
-| 11 | [ ] | Run `approve.sh` to build `Brewfile`, `repos.txt`, `dotfiles.manifest` from every row not marked `drop` | An empty or unrecognised value counts as `keep` and prints a warning, so a typo can't drop an item. Also writes `dropped.txt`. |
-| 12 | [ ] | Read `dropped.txt` and add back anything dropped by mistake | Nothing is deleted from the current Mac. |
-| 13 | [ ] | Commit the generated lists to the dotfiles repo | One-time migration. From here the lists are hand-edited, and git history is the audit trail. |
+| 6 | [x] | `backup.sh` generates `review/repos.tsv`, `dotfiles.tsv`, `brew.tsv`, `appstore.tsv`, each row pre-filled `keep` | Columns: repos have path, remote, branch, dirty/unpushed, last commit, size. Brew has description and whether it's a dependency. |
+| 7 | [x] | You review every repo and mark `drop` where wanted | Default keep. |
+| 8 | [x] | You review every top-level file and folder in `~/dotfiles` (and anything symlinked into `$HOME`) | |
+| 9 | [x] | You review every brew formula, cask and tap | Check the dependency column before dropping a formula. |
+| 10 | [x] | You review every Mac App Store app | |
+| 11 | [x] | Run `approve.sh` to build `Brewfile`, `repos.txt`, `dotfiles.manifest` from every row not marked `drop` | An empty or unrecognised value counts as `keep` and prints a warning, so a typo can't drop an item. Also writes `dropped.txt`. |
+| 12 | [x] | Read `dropped.txt` and add back anything dropped by mistake | Nothing is deleted from the current Mac. |
+| 13 | [x] | Commit the generated lists to the dotfiles repo | One-time migration. From here the lists are hand-edited, and git history is the audit trail. |
 
 ### C. Backup (nothing erased yet)
 | # | Done | Step | Notes |
 |---|------|------|-------|
-| 14 | [ ] | Push every repo and the dotfiles repo; fix repos with no remote or unpushed commits | |
-| 15 | [ ] | SSH keys into 1Password (SSH Key items), enable the 1Password SSH agent | Keys then never need to sit on disk. |
-| 16 | [ ] | ~~GPG export~~ n/a: no GPG key exists | No secret keys on this Mac, so nothing to back up. |
-| 17 | [ ] | `.env*` and other secrets: one 1Password Document per file, named `<repo>/<filename>` | Same rule: kept unless you mark `drop`. Names let them restore to the right folder. |
-| 18 | [ ] | Non-secret leftovers (`.rayconfig`, approved local files) into a plain archive in cloud storage or on another device | `~/.gitconfig` is not secret; it lives in the dotfiles repo. |
-| 19 | [ ] | Verify: clone dotfiles to a scratch dir and run `brew bundle check` | |
-| 20 | [ ] | Verify: each 1Password item opens (SSH keys, `sites/myvgc/.env`) | |
-| 21 | [ ] | Verify: every Developer repo is pushed | |
-| 22 | [ ] | Confirm you can sign in to 1Password after the wipe (second synced device, or Secret Key and account password in hand) | Without this the secrets are unreachable. |
+| 14 | [x] | Push every repo and the dotfiles repo; fix repos with no remote or unpushed commits | |
+| 15 | [x] | SSH keys into 1Password (SSH Key items), enable the 1Password SSH agent | Keys then never need to sit on disk. |
+| 16 | [x] | ~~GPG export~~ n/a: no GPG key exists | No secret keys on this Mac, so nothing to back up. |
+| 17 | [x] | `.env*` and other secrets: one 1Password Document per file, named `<repo>/<filename>` | Same rule: kept unless you mark `drop`. Names let them restore to the right folder. |
+| 18 | [x] | Non-secret leftovers (`.rayconfig`, approved local files) into a plain archive in cloud storage or on another device | `~/.gitconfig` is not secret; it lives in the dotfiles repo. |
+| 19 | [x] | Verify: clone dotfiles to a scratch dir and run `brew bundle check` | |
+| 20 | [x] | Verify: each 1Password item opens (SSH keys, `sites/myvgc/.env`) | |
+| 21 | [x] | Verify: every Developer repo is pushed | |
+| 22 | [x] | Confirm you can sign in to 1Password after the wipe (second synced device, or Secret Key and account password in hand) | Without this the secrets are unreachable. |
+| 21a | [x] | myvgc database: start Docker and `db`, `pg_dump` it to a `.dump`, check it with `pg_restore --list`, store it off the Mac (1Password Document or external drive). Also the `uploads` volume if it has data | Data lives in the Docker volume `postgres-data` and is lost on wipe. Commands in the myvgc README under Backing up and restoring. Dump contains user data: keep it private. |
 
 ### D. Pre-wipe review (hard gate)
 | # | Done | Step | Notes |
@@ -75,6 +76,7 @@ How to use this: tick `[x]` as you finish a step and add anything worth remember
 | 27 | [ ] | Run `install.sh`: Xcode CLT, Homebrew, `brew bundle` from the `Brewfile`, clone dotfiles and symlink per `dotfiles.manifest`, run `macos.sh`, restart Dock and Finder | Idempotent, safe to re-run. `--check` does a dry run. |
 | 28 | [ ] | Run `restore-secrets.sh`: enable the 1Password SSH agent, restore `.env` files with `chmod 600` | Uses the `op` CLI. Never prints secret values. Fetches only items listed in `secrets.manifest`. |
 | 29 | [ ] | Run `clone-developer.sh` to clone every repo in `repos.txt` into `~/Developer` | |
+| 29a | [ ] | Restore the myvgc database: start Docker Desktop, `db` up, `pg_restore` the dump (after `.env` is back, same `POSTGRES_PASSWORD`), then run migrations | Needs steps 28 and 29 first. |
 | 30 | [ ] | Import the Raycast `.rayconfig` | |
 | 31 | [ ] | Verify: `brew bundle check`, `ssh -T git@github.com` via the 1Password agent, a restored `.env` in a sample repo, `git status` on a sample repo | |
 
