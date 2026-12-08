@@ -59,6 +59,7 @@ path=(
   /opt/homebrew/opt/node@24/bin(N)
   /opt/homebrew/{bin,sbin}(N)  # (N) = NULL_GLOB, ignore if doesn't exist
   $HOME/.docker/bin(N)
+  $HOME/dotfiles/bin(N)  # dotfiles-drift
   /Applications/nvim/bin(N)
   $HOME/.bun/bin(N)
   $path
@@ -73,6 +74,8 @@ export VISUAL=$EDITOR
 # ============================================================================
 [ -f ~/.config/zsh/alias.sh ] && source ~/.config/zsh/alias.sh
 [ -f ~/.config/zsh/utils.sh ] && source ~/.config/zsh/utils.sh
+# brewadd/caskadd/masadd and brewrm/caskrm/masrm (record installs in homebrew/Brewfile)
+[ -f ~/dotfiles/shell/brewadd.sh ] && source ~/dotfiles/shell/brewadd.sh
 
 # ============================================================================
 # LAZY-LOADED TOOLS
