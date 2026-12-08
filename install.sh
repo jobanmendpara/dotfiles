@@ -26,6 +26,17 @@ if ! command -v brew >/dev/null 2>&1; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
+# Homebrew 7 refuses casks and formulae from taps it has not been told to trust.
+# Tap and trust each tap the Brewfile lists (you approved them by listing them).
+# Not fatal: a failure only prints a line, and brew bundle then names the problem.
+if [ $CHECK = 0 ] && brew trust --help >/dev/null 2>&1; then
+  say "trust the Brewfile's taps"
+  awk -F'"' '/^tap "/ {print $2}' homebrew/Brewfile | while read -r t; do
+    brew tap "$t" >/dev/null 2>&1 || true
+    brew trust "$t" >/dev/null 2>&1 && echo "  trusted $t" || echo "  could not trust $t (run: brew trust $t)"
+  done
+fi
+
 if [ $CHECK = 1 ]; then
   say "brew bundle check"; brew bundle check --no-upgrade --file=homebrew/Brewfile --verbose || true
 else

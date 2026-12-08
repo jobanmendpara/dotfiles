@@ -25,9 +25,11 @@ Order learned on the real restore (Dec 2026). The app and SSH agent come first b
 2. Download the 1Password app by hand and sign in. It is not in the Brewfile: Homebrew cannot adopt it (macOS protects the app, `chgrp: Operation not permitted`). Settings > Developer: turn on **Integrate with 1Password CLI** and **Use the SSH agent**.
 3. Clone with the agent for that one command:
    `SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" git clone --recurse-submodules git@github.com:jobanmendpara/dotfiles.git ~/dotfiles`
-4. In the same terminal, before the first run: `sudo xcodebuild -license accept` (Xcode comes from the App Store; until you accept, every `brew` build fails) and, in Homebrew 7, `brew trust nikitabobko/tap` (untrusted taps are refused). If `brew` is not found, run `eval "$(/opt/homebrew/bin/brew shellenv)"`.
+4. In the same terminal, before the first run: `sudo xcodebuild -license accept` (Xcode comes from the App Store; until you accept, every `brew` build fails) (`install.sh` now taps and trusts the Brewfile's taps itself; if Homebrew 7 still says `untrusted tap`, run `brew trust <tap>` by hand). If `brew` is not found, run `eval "$(/opt/homebrew/bin/brew shellenv)"`.
 5. `cd ~/dotfiles && ./install.sh`. `--check` stops at "Homebrew: MISSING" on a blank Mac; that is normal. Re-run `install.sh` after any failure.
-6. In a new terminal tab: `op signin`, then `op whoami`, then `./restore-secrets.sh`, then `./clone-developer.sh`.
+6. In a new terminal tab: `op signin`, then `op whoami`, then `./restore-secrets.sh`, then `./clone-developer.sh` (it clones into the folder `restore-secrets.sh` already made for `.env`, and leaves `.env` alone).
+   Docker Desktop: open it once; its CLI links land in `~/.docker/bin`, which `zsh/.zshrc` puts on the path.
+   Node: myvgc needs Node `^24.11`. Install `node@24` (`brewadd node@24`), keep `/opt/homebrew/opt/node@24/bin(N)` above the Homebrew entry in the zsh `path=( … )`, then `corepack enable` for pnpm (Node 24 ships corepack; Node 26 does not). Run `corepack enable` again after a `brew upgrade node@24`.
 7. Restore the myvgc database from the 1Password Document `myvgc-db-dump` (see the myvgc README, Backing up and restoring).
 8. Import the Raycast `.rayconfig` by hand (its password is in 1Password).
 
