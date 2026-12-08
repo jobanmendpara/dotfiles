@@ -1,5 +1,6 @@
 tap "1password/tap"
 tap "nikitabobko/tap"
+tap "wontaeyang/hrm"
 brew "bat"
 brew "btop"
 brew "coreutils"
@@ -35,3 +36,4 @@ mas "Paprika Recipe Manager 3", id: 1303222628
 mas "Xcode", id: 497799835
 brew "pnpm" # npm alternative
 brew "node@24" # 
+cask "hrm" # home row mods
