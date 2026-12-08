@@ -7,18 +7,22 @@
 # ============================================================================
 # PLUGIN MANAGER
 # ============================================================================
-[ -f "${XDG_DATA_HOME:-$HOME/.local/share}/zap/zap.zsh" ] && source "${XDG_DATA_HOME:-$HOME/.local/share}/zap/zap.zsh"
+export ZPLUG_HOME="$HOME/.zplug"  # plugin downloads; survives brew upgrades
+source /opt/homebrew/opt/zplug/init.zsh
 
 # ============================================================================
 # PLUGINS
 # ============================================================================
-plug "zsh-users/zsh-autosuggestions"
-plug "zap-zsh/supercharge"
-plug "zap-zsh/zap-prompt"
-plug "zsh-users/zsh-completions"
-plug "Aloxaf/fzf-tab"
-plug "jeffreytse/zsh-vi-mode"
-plug "zdharma/fast-syntax-highlighting"
+zplug "zsh-users/zsh-autosuggestions"
+zplug "zap-zsh/supercharge"
+zplug "zap-zsh/zap-prompt"
+zplug "zsh-users/zsh-completions"
+zplug "Aloxaf/fzf-tab"
+zplug "jeffreytse/zsh-vi-mode"
+zplug "zdharma-continuum/fast-syntax-highlighting", defer:2
+
+zplug check || zplug install
+zplug load
 
 # ============================================================================
 # ZSH OPTIONS

@@ -37,3 +37,6 @@ mas "Xcode", id: 497799835
 brew "pnpm" # npm alternative
 brew "node@24" # 
 cask "hrm" # home row mods
+brew "rex-app" # terminal of choice
+brew "zplug" # zsh plugin manager
+brew "yazi" # terminal file explorer
