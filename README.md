@@ -12,7 +12,7 @@ Follow `CHECKLIST.md` in order. Tick steps and add notes as you go, then hand it
 | `clone-developer.sh` | new Mac | Clones every repo in `repos.txt` into `~/Developer`. |
 | `macos.sh` | via install.sh | Dock/Finder/keyboard defaults. Edit to match `review/defaults.txt`. |
 | `bin/dotfiles-drift` | monthly | Lists installed apps that aren't in the Brewfile. |
-| `shell/brewadd.sh` | shell rc | `brewadd`, `caskadd`, `masadd <id> <name>`: install and record in the Brewfile. |
+| `shell/brewadd.sh` | shell rc | `brewadd`, `caskadd`, `masadd <id> <name>`: install and record in the Brewfile. `brewrm`, `caskrm`, `masrm <id>`: uninstall and delete the line (refuse if not listed). |
 
 ## Move into the dotfiles repo
 `~/dotfiles` is a Stow repo, so each top-level folder is a package. `approve.sh` writes `out/homebrew/Brewfile`, so copying `out/*` into `~/dotfiles` updates `homebrew/Brewfile` in place. Copy the scripts next to it (this replaces the old `install.sh`; git history keeps it), then commit and push. `dotfiles.manifest` lists package names; entries that aren't folders are ignored. `homebrew` is not stowed (set `STOW_SKIP` to change that).
@@ -32,7 +32,7 @@ Order learned on the real restore (Dec 2026). The app and SSH agent come first b
 8. Import the Raycast `.rayconfig` by hand (its password is in 1Password).
 
 ## Adding a program later
-`brewadd <name>` (or `caskadd`, `masadd`), then commit the Brewfile. Add `source ~/dotfiles/shell/brewadd.sh` and `~/dotfiles/bin` to your shell setup. Run `dotfiles-drift` now and then to catch anything installed without it.
+`brewadd <name>` (or `caskadd`, `masadd`), then commit the Brewfile. To drop one: `brewrm <name>` (or `caskrm`, `masrm <id>`), then commit. Add `source ~/dotfiles/shell/brewadd.sh` and `~/dotfiles/bin` to your shell setup. Run `dotfiles-drift` now and then to catch anything installed without it.
 
 ## Not tested
 Written and tested on Linux with stub `brew`/`xcode-select`. Not yet run against real Homebrew, `mas`, `defaults` or `op`, so do a dry run on the Mac (`backup.sh`, `approve.sh`, `install.sh --check`) before relying on it.
