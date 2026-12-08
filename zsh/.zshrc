@@ -56,6 +56,7 @@ compinit -C # -C skips security check for faster startup
 # ============================================================================
 typeset -U path
 path=(
+  /opt/homebrew/opt/node@24/bin(N)
   /opt/homebrew/{bin,sbin}(N)  # (N) = NULL_GLOB, ignore if doesn't exist
   $HOME/.docker/bin(N)
   /Applications/nvim/bin(N)

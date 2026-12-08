@@ -33,3 +33,5 @@ mas "GoodTask", id: 1143437985
 mas "Kindle", id: 302584613
 mas "Paprika Recipe Manager 3", id: 1303222628
 mas "Xcode", id: 497799835
+brew "pnpm" # npm alternative
+brew "node@24" # 
