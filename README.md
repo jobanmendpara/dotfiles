@@ -11,6 +11,7 @@ Follow `CHECKLIST.md` in order. Tick steps and add notes as you go, then hand it
 | `restore-secrets.sh` | new Mac | 1Password SSH agent config, `.env` files, via `op`. Prints no secret values. |
 | `clone-developer.sh` | new Mac | Clones every repo in `repos.txt` into `~/Developer`. |
 | `macos.sh` | via install.sh | Dock/Finder/keyboard defaults. Edit to match `review/defaults.txt`. |
+| `tools.txt` | via install.sh | Plain git checkouts (path under `$HOME`, URL, branch). Add a line to have one cloned on a new Mac. |
 | `bin/dotfiles-drift` | monthly | Lists installed apps that aren't in the Brewfile. |
 | `shell/brewadd.sh` | shell rc | `brewadd`, `caskadd`, `masadd <id> <name>`: install and record in the Brewfile. `brewrm`, `caskrm`, `masrm <id>`: uninstall and delete the line (refuse if not listed). The add helpers offer to record a third-party tap (asks first; a tap is trusted code) and refuse duplicates; the rm helpers offer to drop the tap line. |
 
@@ -27,6 +28,7 @@ Order learned on the real restore (Dec 2026). The app and SSH agent come first b
    `SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" git clone --recurse-submodules git@github.com:jobanmendpara/dotfiles.git ~/dotfiles`
 4. In the same terminal, before the first run: `sudo xcodebuild -license accept` (Xcode comes from the App Store; until you accept, every `brew` build fails) (`install.sh` now taps and trusts the Brewfile's taps itself; if Homebrew 7 still says `untrusted tap`, run `brew trust <tap>` by hand). If `brew` is not found, run `eval "$(/opt/homebrew/bin/brew shellenv)"`.
 5. `cd ~/dotfiles && ./install.sh`. `--check` stops at "Homebrew: MISSING" on a blank Mac; that is normal. Re-run `install.sh` after any failure.
+   `install.sh` also clones the git checkouts in `tools.txt` (today: the Zap zsh plugin manager into `~/.local/share/zap`, branch `release-v1`). **Never run Zap's own installer** (`zsh <(curl … zap … install.zsh)`) on this setup: without `--keep` it moves `~/.zshrc`, which is a Stow symlink into this repo, aside and writes a template over it. If that happened, `rm ~/.zshrc && cd ~/dotfiles && stow -R zsh` puts the link back. The first new tab after a restore downloads Zap's plugins (the `plug` lines in `zsh/.zshrc`), so it needs network and takes a moment.
 6. In a new terminal tab: `op signin`, then `op whoami`, then `./restore-secrets.sh`, then `./clone-developer.sh` (it clones into the folder `restore-secrets.sh` already made for `.env`, and leaves `.env` alone).
    Docker Desktop: open it once; its CLI links land in `~/.docker/bin`, which `zsh/.zshrc` puts on the path.
    Node: myvgc needs Node `^24.11`. Install `node@24` (`brewadd node@24`), keep `/opt/homebrew/opt/node@24/bin(N)` above the Homebrew entry in the zsh `path=( … )`, then `corepack enable` for pnpm (Node 24 ships corepack; Node 26 does not). Run `corepack enable` again after a `brew upgrade node@24`.

@@ -53,6 +53,21 @@ if [ -f .gitmodules ]; then
   done
 fi
 
+# Plain git checkouts listed in tools.txt: <path under $HOME><TAB><git url><TAB><branch, optional>.
+# For things that install by cloning (a zsh plugin manager, say), so no program is named here.
+if [ -f tools.txt ]; then
+  say "git tools (tools.txt)"
+  while IFS=$'\t' read -r tpath turl tbranch || [ -n "${tpath:-}" ]; do
+    case "${tpath:-}" in ''|'#'*) continue ;; esac
+    dest="$HOME/$tpath"
+    if [ -d "$dest/.git" ]; then echo "  have    $tpath"; continue; fi
+    if [ $CHECK = 1 ]; then echo "  MISSING $tpath"; continue; fi
+    mkdir -p "$(dirname "$dest")"
+    if git clone -q ${tbranch:+-b "$tbranch"} "$turl" "$dest"; then echo "  cloned  $tpath"
+    else echo "  FAILED  $tpath"; FAILED="$FAILED $tpath"; fi
+  done < tools.txt
+fi
+
 say "stow packages"
 command -v stow >/dev/null || { echo "stow not installed (add it to homebrew/Brewfile)" >&2; exit 1; }
 while IFS= read -r pkg || [ -n "$pkg" ]; do

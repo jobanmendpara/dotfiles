@@ -1,0 +1,3 @@
+# <path under $HOME>	<git url>	<branch, optional>. Plain git checkouts that install by cloning.
+# install.sh clones any that are missing. Do not run Zap's own installer: it replaces ~/.zshrc.
+.local/share/zap	https://github.com/zap-zsh/zap.git	release-v1
