@@ -12,7 +12,7 @@ Follow `CHECKLIST.md` in order. Tick steps and add notes as you go, then hand it
 | `clone-developer.sh` | new Mac | Clones every repo in `repos.txt` into `~/Developer`. |
 | `macos.sh` | via install.sh | Dock/Finder/keyboard defaults. Edit to match `review/defaults.txt`. |
 | `bin/dotfiles-drift` | monthly | Lists installed apps that aren't in the Brewfile. |
-| `shell/brewadd.sh` | shell rc | `brewadd`, `caskadd`, `masadd <id> <name>`: install and record in the Brewfile. `brewrm`, `caskrm`, `masrm <id>`: uninstall and delete the line (refuse if not listed). |
+| `shell/brewadd.sh` | shell rc | `brewadd`, `caskadd`, `masadd <id> <name>`: install and record in the Brewfile. `brewrm`, `caskrm`, `masrm <id>`: uninstall and delete the line (refuse if not listed). The add helpers offer to record a third-party tap (asks first; a tap is trusted code) and refuse duplicates; the rm helpers offer to drop the tap line. |
 
 ## Move into the dotfiles repo
 `~/dotfiles` is a Stow repo, so each top-level folder is a package. `approve.sh` writes `out/homebrew/Brewfile`, so copying `out/*` into `~/dotfiles` updates `homebrew/Brewfile` in place. Copy the scripts next to it (this replaces the old `install.sh`; git history keeps it), then commit and push. `dotfiles.manifest` lists package names; entries that aren't folders are ignored. `homebrew` is not stowed (set `STOW_SKIP` to change that).
