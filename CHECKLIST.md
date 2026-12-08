@@ -61,24 +61,24 @@ How to use this: tick `[x]` as you finish a step and add anything worth remember
 ### D. Pre-wipe review (hard gate)
 | # | Done | Step | Notes |
 |---|------|------|-------|
-| 23 | [ ] | Give me this updated checklist, with notes and the generated lists, for review | I check that steps 2-22 are done and the lists match what you meant to keep. |
-| 24 | [ ] | I confirm; you then sign out of iCloud, Messages and app licences | Do not wipe before this. |
+| 23 | [x] | Give me this updated checklist, with notes and the generated lists, for review | I check that steps 2-22 are done and the lists match what you meant to keep. |
+| 24 | [x] | I confirm; you then sign out of iCloud, Messages and app licences | Do not wipe before this. |
 
 ### E. Wipe and reinstall (manual)
 | # | Done | Step | Notes |
 |---|------|------|-------|
-| 25 | [ ] | Erase All Content and Settings (or Recovery erase and reinstall) | |
-| 26 | [ ] | Finish Setup Assistant and sign in to the App Store | |
+| 25 | [x] | Erase All Content and Settings (or Recovery erase and reinstall) | |
+| 26 | [x] | Finish Setup Assistant and sign in to the App Store | |
 
 ### F. Restore
 | # | Done | Step | Notes |
 |---|------|------|-------|
-| 27 | [ ] | Run `install.sh`: Xcode CLT, Homebrew, `brew bundle` from the `Brewfile`, clone dotfiles and symlink per `dotfiles.manifest`, run `macos.sh`, restart Dock and Finder | Idempotent, safe to re-run. `--check` does a dry run (stops at `Homebrew: MISSING` on a blank Mac). First `sudo xcodebuild -license accept` and `brew trust nikitabobko/tap`. See README, Setting up a new Mac. |
-| 28 | [ ] | Run `restore-secrets.sh`: enable the 1Password SSH agent, restore `.env` files with `chmod 600` | Run `op signin` first, then `op whoami`. Uses the `op` CLI. Never prints secret values. Fetches only items listed in `secrets.manifest`. |
-| 29 | [ ] | Run `clone-developer.sh` to clone every repo in `repos.txt` into `~/Developer` | |
-| 29a | [ ] | Restore the myvgc database: start Docker Desktop, `db` up, `pg_restore` the dump (after `.env` is back, same `POSTGRES_PASSWORD`), then run migrations | Needs steps 28 and 29 first. |
-| 30 | [ ] | Import the Raycast `.rayconfig` | |
-| 31 | [ ] | Verify: `brew bundle check`, `ssh -T git@github.com` via the 1Password agent, a restored `.env` in a sample repo, `git status` on a sample repo | |
+| 27 | [x] | Run `install.sh`: Xcode CLT, Homebrew, `brew bundle` from the `Brewfile`, clone dotfiles and symlink per `dotfiles.manifest`, run `macos.sh`, restart Dock and Finder | Idempotent, safe to re-run. `--check` does a dry run (stops at `Homebrew: MISSING` on a blank Mac). First `sudo xcodebuild -license accept` and `brew trust nikitabobko/tap`. See README, Setting up a new Mac. |
+| 28 | [x] | Run `restore-secrets.sh`: enable the 1Password SSH agent, restore `.env` files with `chmod 600` | Run `op signin` first, then `op whoami`. Uses the `op` CLI. Never prints secret values. Fetches only items listed in `secrets.manifest`. |
+| 29 | [x] | Run `clone-developer.sh` to clone every repo in `repos.txt` into `~/Developer` | |
+| 29a | x ] | Restore the myvgc database: start Docker Desktop, `db` up, `pg_restore` the dump (after `.env` is back, same `POSTGRES_PASSWORD`), then run migrations | Needs steps 28 and 29 first. |
+| 30 | [x] | Import the Raycast `.rayconfig` | |
+| 31 | [x] | Verify: `brew bundle check`, `ssh -T git@github.com` via the 1Password agent, a restored `.env` in a sample repo, `git status` on a sample repo | |
 
 ### G. Keeping it maintainable
 | # | Done | Step | Notes |
