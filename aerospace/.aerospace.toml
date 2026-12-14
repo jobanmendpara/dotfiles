@@ -5,6 +5,9 @@ config-version = 2
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
+  # 'workspace 9',
+  # 'workspace 1',
+  'exec-and-forget borders active_color=0xffdd7878 inactive_color=0xffffffff width=7.0'
 ]
 
 # 'after-startup-command' is run after 'after-login-command'
@@ -237,19 +240,5 @@ automatically-unhide-macos-hidden-apps = true
     up = 'volume up'
     shift-down = ['volume set 0', 'mode main']
 
-[[on-window-detected]]
-if.app-name-regex-substring = 'Term|Ardia|Dew'
-run = ['move-node-to-workspace 1']
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'BusyCal|Calendar|Notes|Mail'
-run = ['move-node-to-workspace 2']
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Messages|Discord|WhatsApp'
-run = ['move-node-to-workspace 3']
-
-
 [workspace-to-monitor-force-assignment]
-
-10 = ['secondary', 'main']
+# 9 = 'LG ULTRAGEAR'
