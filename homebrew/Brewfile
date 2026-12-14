@@ -1,6 +1,8 @@
 tap "1password/tap"
 tap "nikitabobko/tap"
 tap "wontaeyang/hrm"
+tap "felixkratz/formulae"
+tap "macos-fuse-t/cask"
 brew "bat"
 brew "btop"
 brew "coreutils"
@@ -23,12 +25,10 @@ cask "busyCal"
 cask "busyContacts"
 cask "claude-code"
 cask "docker-desktop"
-cask "jordanbaird-ice"
 cask "raycast"
 cask "tailscale-app"
 cask "zen"
 mas "1Password for Safari", id: 1569813296
-mas "Amphetamine", id: 937984704
 mas "Developer", id: 640199958
 mas "GoodTask", id: 1143437985
 mas "Kindle", id: 302584613
@@ -38,5 +38,10 @@ brew "pnpm" # npm alternative
 brew "node@24" # 
 cask "hrm" # home row mods
 brew "rex-app" # terminal of choice
-brew "zplug" # zsh plugin manager
 brew "yazi" # terminal file explorer
+cask "dimble" # menubar management
+brew "borders" # window management borders
+cask "betterdisplay" # monitor scaling options
+cask "last-window-quits" # quit app if last window closes
+cask "fuse-t" # needed for vfs mounting
+cask "fuse-t-sshfs" # mounting vfs
