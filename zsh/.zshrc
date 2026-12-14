@@ -18,7 +18,7 @@ plug "zap-zsh/zap-prompt"
 plug "zsh-users/zsh-completions"
 plug "Aloxaf/fzf-tab"
 plug "jeffreytse/zsh-vi-mode"
-plug "zdharma/fast-syntax-highlighting"
+plug "zdharma-continuum/fast-syntax-highlighting"
 
 # ============================================================================
 # ZSH OPTIONS
