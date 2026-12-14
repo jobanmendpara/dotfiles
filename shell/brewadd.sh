@@ -98,3 +98,24 @@ masrm() { # <id>  (the App Store id, as in the Brewfile's  id: <id>)
   else echo "$name is not installed; removing its Brewfile line only."; fi
   _bf_del mas "$name"
 }
+tapadd() {
+  local tap="${1:-}" url="${2:-}" ans
+  [ -n "$tap" ] || { echo "usage: tapadd <user/repo> [url]" >&2; return 1; }
+  case "$tap" in */*) ;; *) echo "A tap name looks like user/repo." >&2; return 1 ;; esac
+  if _bf_has tap "$tap"; then echo "tap \"$tap\" is already in the Brewfile; nothing added."; return 0; fi
+  printf 'Tap %s%s and trust it? It can run code on this Mac. [y/N] ' "$tap" "${url:+ ($url)}"; read -r ans
+  case "$ans" in y|Y|yes|YES) ;; *) echo "Cancelled."; return 1 ;; esac
+  brew tap "$tap" ${url:+"$url"} || return 1
+  if brew trust --help >/dev/null 2>&1; then brew trust "$tap" || echo "Could not trust $tap; run: brew trust $tap"; fi
+  _bf_tap_add "$tap" "$url"
+}
+taprm() {
+  local tap="${1:-}"
+  [ -n "$tap" ] || { echo "usage: taprm <user/repo>" >&2; return 1; }
+  _bf_has tap "$tap" || { echo "tap \"$tap\" is not in the Brewfile; nothing removed." >&2; return 1; }
+  if brew tap | grep -qx "$tap"; then
+    brew untap "$tap" || { echo "brew untap failed (packages from it still installed?); Brewfile left alone." >&2; return 1; }
+  else echo "$tap is not tapped; removing its Brewfile line only."; fi
+  _bf_del tap "$tap"
+  echo "Check the Brewfile for brew/cask lines that came from $tap."
+}
