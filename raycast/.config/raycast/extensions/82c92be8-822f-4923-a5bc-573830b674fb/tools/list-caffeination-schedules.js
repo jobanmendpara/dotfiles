@@ -6,7 +6,7 @@
 ${c}
 function run(argv) {
   return String(lockScreenDelay(argv[0]));
-}`,v=`function activeAssertions(byPid) {
+}`,I=`function activeAssertions(byPid) {
   const assertions = [];
   const pids = byPid.allKeys;
   for (let i = 0; i < pids.count; i++) {
@@ -20,7 +20,7 @@ function run(argv) {
     }
   }
   return assertions;
-}`,I=`function launchVerdict(pid, state) {
+}`,v=`function launchVerdict(pid, state) {
   const keepsDisplayOn = (type) => type === "PreventUserIdleDisplaySleep" || type === "NoDisplaySleepAssertion";
   if (!state.onConsole || state.locked || state.displays === 0) return "blocked";
   if (state.assertions.some((a) => a.pid !== pid && (keepsDisplayOn(a.type) || a.type === "DisplayWake"))) {
@@ -28,11 +28,11 @@ function run(argv) {
   }
   if (!state.assertions.some((a) => a.pid === pid && keepsDisplayOn(a.type))) return "unowned";
   return state.delay > 0 && state.idle >= state.delay ? "launch" : "active";
-}`,D=`ObjC.import("CoreGraphics");
+}`,M=`ObjC.import("CoreGraphics");
 ObjC.import("IOKit");
 ${c}
-${v}
 ${I}
+${v}
 function run(argv) {
   const session = ObjC.castRefToObject($.CGSessionCopyCurrentDictionary());
   const flag = (key) => !session.isNil() && Boolean(ObjC.unwrap(session.objectForKey(key)));
@@ -50,4 +50,4 @@ function run(argv) {
     idle: $.CGEventSourceSecondsSinceLastEventType(0, 0xffffffff),
   };
   return launchVerdict(Number(argv[1]), state) + " " + state.delay;
-}`;function f(t){return["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][t]}function d(t){if(typeof t=="string")try{let n=JSON.parse(t);if(!n||typeof n!="object"||Array.isArray(n))return;let e=n;if(typeof e.day=="string"&&typeof e.from=="string"&&typeof e.to=="string"&&typeof e.IsManuallyDecafed=="boolean"&&typeof e.IsRunning=="boolean")return{day:e.day,from:e.from,to:e.to,IsManuallyDecafed:e.IsManuallyDecafed,IsRunning:e.IsRunning}}catch{}}async function m(){let t=await p.LocalStorage.allItems(),n=Object.values(t).map(d).filter(e=>e!==void 0).sort((e,o)=>l(e.day)-l(o.day));return{schedules:n.map(e=>({day:e.day,from:e.from,to:e.to,paused:e.IsManuallyDecafed,running:e.IsRunning})),count:n.length}}function l(t){return Array.from({length:7},(n,e)=>f(e).toLowerCase()).indexOf(t.toLowerCase())}
+}`;var re=[{label:"10 Minutes",seconds:600},{label:"30 Minutes",seconds:1800},{label:"1 Hour",seconds:1*3600},{label:"2 Hours",seconds:2*3600},{label:"4 Hours",seconds:4*3600},{label:"8 Hours",seconds:8*3600},{label:"12 Hours",seconds:12*3600}],ce={isRunning:!1,isManaged:!1,sessionId:null,externalCount:process.platform==="win32"?null:0,totalSeconds:null,startTime:null};function d(t){return["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][t]}function f(t){if(typeof t=="string")try{let n=JSON.parse(t);if(!n||typeof n!="object"||Array.isArray(n))return;let e=n;if(typeof e.day=="string"&&typeof e.from=="string"&&typeof e.to=="string"&&typeof e.IsManuallyDecafed=="boolean"&&typeof e.IsRunning=="boolean")return{day:e.day,from:e.from,to:e.to,IsManuallyDecafed:e.IsManuallyDecafed,IsRunning:e.IsRunning}}catch{}}async function m(){let t=await p.LocalStorage.allItems(),n=Object.values(t).map(f).filter(e=>e!==void 0).sort((e,o)=>l(e.day)-l(o.day));return{schedules:n.map(e=>({day:e.day,from:e.from,to:e.to,paused:e.IsManuallyDecafed,running:e.IsRunning})),count:n.length}}function l(t){return Array.from({length:7},(n,e)=>d(e).toLowerCase()).indexOf(t.toLowerCase())}
