@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # Run from ~/dotfiles on a fresh Mac. Idempotent. Names no programs: everything
-# comes from homebrew/Brewfile and dotfiles.manifest (one stow package per line).
+# comes from homebrew/Brewfile and the chezmoi source in home/.
 #   ./install.sh          install everything
 #   ./install.sh --check  dry run: show what is missing, change nothing
 set -euo pipefail
 cd "$(dirname "$0")"
 CHECK=0; [ "${1:-}" = "--check" ] && CHECK=1
 FAILED=""
-STOW_SKIP="${STOW_SKIP:-homebrew}"    # packages that are not stowed (the Brewfile lives here)
 say() { printf '==> %s\n' "$*"; }
 
 if ! xcode-select -p >/dev/null 2>&1; then
@@ -43,42 +42,18 @@ else
   say "brew bundle"; brew bundle --file=homebrew/Brewfile
 fi
 
-# Submodules named in .gitmodules (e.g. nvim). Needs your SSH key, so on a fresh
-# Mac run restore-secrets.sh (1Password SSH agent) first, or use an https url.
-if [ -f .gitmodules ]; then
-  say "submodules"
-  git config -f .gitmodules --get-regexp '\.path$' | awk '{print $2}' | while read -r p; do
-    if [ $CHECK = 1 ]; then [ -e "$p/.git" ] || echo "  not initialised: $p"
-    else git submodule update --init -- "$p" || echo "  FAILED: $p (SSH access?)"; fi
-  done
+# Dotfiles: chezmoi renders home/ (the source root, see .chezmoiroot) into $HOME. It also
+# clones nvim and the Zap plugin manager (home/.chezmoiexternal.toml). nvim needs SSH access
+# to GitHub only if you change its url, so restore-secrets.sh is not required first.
+say "chezmoi"
+command -v chezmoi >/dev/null || { echo "chezmoi not installed (add it to homebrew/Brewfile)" >&2; exit 1; }
+mkdir -p "$HOME/.config/chezmoi"
+if [ ! -f "$HOME/.config/chezmoi/chezmoi.toml" ]; then
+  printf 'sourceDir = "%s"\n' "$PWD" > "$HOME/.config/chezmoi/chezmoi.toml"
 fi
-
-# Plain git checkouts listed in tools.txt: <path under $HOME><TAB><git url><TAB><branch, optional>.
-# For things that install by cloning (a zsh plugin manager, say), so no program is named here.
-if [ -f tools.txt ]; then
-  say "git tools (tools.txt)"
-  while IFS=$'\t' read -r tpath turl tbranch || [ -n "${tpath:-}" ]; do
-    case "${tpath:-}" in ''|'#'*) continue ;; esac
-    dest="$HOME/$tpath"
-    if [ -d "$dest/.git" ]; then echo "  have    $tpath"; continue; fi
-    if [ $CHECK = 1 ]; then echo "  MISSING $tpath"; continue; fi
-    mkdir -p "$(dirname "$dest")"
-    if git clone -q ${tbranch:+-b "$tbranch"} "$turl" "$dest"; then echo "  cloned  $tpath"
-    else echo "  FAILED  $tpath"; FAILED="$FAILED $tpath"; fi
-  done < tools.txt
-fi
-
-say "stow packages"
-command -v stow >/dev/null || { echo "stow not installed (add it to homebrew/Brewfile)" >&2; exit 1; }
-while IFS= read -r pkg || [ -n "$pkg" ]; do
-  case "$pkg" in ''|'#'*) continue ;; esac
-  [ -d "$pkg" ] || continue                       # files listed in the manifest are not packages
-  case " $STOW_SKIP " in *" $pkg "*) continue ;; esac
-  if [ $CHECK = 1 ]; then
-    stow -n -v -d . -t "$HOME" --restow "$pkg" 2>&1 | grep -Ei 'conflict|existing target|ERROR' || true
-  elif stow -v -d . -t "$HOME" --restow "$pkg"; then echo "  stowed $pkg"
-  else echo "  FAILED: $pkg (move the conflicting file aside, then re-run)"; FAILED="$FAILED $pkg"; fi
-done < dotfiles.manifest
+if [ $CHECK = 1 ]; then chezmoi status || true
+elif chezmoi apply; then echo "  applied"
+else echo "  FAILED: chezmoi apply (a file in the way? see: chezmoi diff)"; FAILED="$FAILED chezmoi"; fi
 
 if [ $CHECK = 0 ] && [ -f macos.sh ]; then say "macOS defaults"; bash macos.sh; fi
 if [ -n "$FAILED" ]; then say "Finished with failures:$FAILED"; exit 1; fi

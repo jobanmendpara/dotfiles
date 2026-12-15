@@ -5,10 +5,12 @@ on   = "d"
 run  = "shell -- trash-any %s"
 desc = "Trash (mount-aware)"
 
+{{ if eq .chezmoi.os "darwin" -}}
 [[mgr.prepend_keymap]]
 on   = [ "g", "s" ]
 run  = "cd sftp://vps"
 desc = "Go to the VPS (sftp)"
+{{- end }}
 
 # Exit behavior with the `e` shell wrapper (zsh/alias.sh):
 # q quits and stays in the directory yazi was started from; Q quits and cd's the shell into yazi's cwd.

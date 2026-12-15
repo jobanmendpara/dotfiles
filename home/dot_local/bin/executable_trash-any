@@ -1,13 +1,18 @@
 #!/usr/bin/env zsh
 # Trash files: macOS Trash for local files, trash-cli's trash-put for anything under ~/mnt/
 # (network mounts have no macOS Trash, so trash-put keeps a .Trash-<uid> on the mount).
+# On Linux everything goes through trash-put.
 # Used by the `rm` alias and by yazi's delete key.
-trashput=/opt/homebrew/opt/trash-cli/bin/trash-put
+if [[ $OSTYPE == darwin* ]]; then
+  trashput=/opt/homebrew/opt/trash-cli/bin/trash-put
+else
+  trashput=trash-put
+fi
 flags=() local_files=() remote_files=()
 for a in "$@"; do
   case $a in -f|-r|-R|-rf|-fr|-Rf|-fR|-i|-d) continue ;; esac   # rm flags: trash has no equivalent
   if [[ $a == -* ]]; then flags+=("$a"); continue; fi
-  if [[ ${a:A} == $HOME/mnt/* ]]; then remote_files+=("$a"); else local_files+=("$a"); fi
+  if [[ $OSTYPE != darwin* || ${a:A} == $HOME/mnt/* ]]; then remote_files+=("$a"); else local_files+=("$a"); fi
 done
 rc=0
 (( ${#local_files} ))  && { /usr/bin/trash "${flags[@]}" "${local_files[@]}" || rc=$?; }

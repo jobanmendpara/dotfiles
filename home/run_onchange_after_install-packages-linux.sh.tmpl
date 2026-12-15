@@ -1,0 +1,16 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# Installs the tools on Ubuntu/Debian. Re-runs when ~/.config/mise/config.toml changes.
+# mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
+
+$SUDO apt-get update -qq
+$SUDO apt-get install -y -qq zsh git git-lfs curl unzip build-essential trash-cli file
+
+if ! command -v mise >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/mise" ]; then
+  curl -fsSL https://mise.run | sh
+fi
+export PATH="$HOME/.local/bin:$PATH"
+mise install --yes
+{{- end }}

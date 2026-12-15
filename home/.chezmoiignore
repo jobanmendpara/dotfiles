@@ -1,0 +1,12 @@
+# Mac-only: app configs, window manager, yazi's SFTP-to-the-VPS entry.
+{{ if ne .chezmoi.os "darwin" -}}
+.aerospace.toml
+.config/karabiner
+.config/raycast
+.config/yazi/vfs.toml
+{{- end }}
+
+# Linux-only: tool installer config.
+{{ if ne .chezmoi.os "linux" -}}
+.config/mise
+{{- end }}
