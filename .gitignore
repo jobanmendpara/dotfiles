@@ -1,3 +1,4 @@
 Session.vim
 .DS_Store
 node_modules/
+raycast/.config/raycast/node-compile-cache/
