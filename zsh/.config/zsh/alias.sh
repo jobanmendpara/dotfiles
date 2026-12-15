@@ -5,9 +5,17 @@ alias cc="claude"
 alias ls="eza -a -1 -l -F --icons --group-directories-first"
 alias ..="cd .."
 alias unstow="stow -D"
-alias e="yazi"
 alias vps="ssh root@179.236.247.241"
 alias tvps="ssh jobanmendpara@100.76.64.104"
+
+function e() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    command yazi "$@" --cwd-file="$tmp"
+    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+    command rm -f -- "$tmp"
+}
 
 function mk() {
   if [[ $1 == */ ]]; then

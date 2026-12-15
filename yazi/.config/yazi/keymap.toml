@@ -9,3 +9,15 @@ desc = "Trash (mount-aware)"
 on   = [ "g", "s" ]
 run  = "cd sftp://vps"
 desc = "Go to the VPS (sftp)"
+
+# Exit behavior with the `e` shell wrapper (zsh/alias.sh):
+# q quits and stays in the directory yazi was started from; Q quits and cd's the shell into yazi's cwd.
+[[mgr.prepend_keymap]]
+on   = "q"
+run  = "quit --no-cwd-file"
+desc = "Quit (stay in starting directory)"
+
+[[mgr.prepend_keymap]]
+on   = "Q"
+run  = "quit"
+desc = "Quit and cd shell to current directory"
