@@ -1,1 +1,3 @@
 # Yazi settings. Keymaps live in keymap.toml.
+[mgr]
+show_hidden = true
