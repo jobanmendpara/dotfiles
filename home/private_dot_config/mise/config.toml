@@ -1,0 +1,10 @@
+# Linux only (the Mac gets these from homebrew/Brewfile). Prebuilt binaries via mise.
+[tools]
+bat = "latest"
+eza = "latest"
+fzf = "latest"
+lazygit = "latest"
+neovim = "latest"
+ripgrep = "latest"
+yazi = "latest"
+zoxide = "latest"

@@ -1,12 +1,13 @@
-alias rm="trash-any"   # bin/trash-any: macOS trash locally, trash-put under ~/mnt/
+alias rm="trash-any"   # trash-any: macOS trash locally (trash-put under ~/mnt/); trash-put on Linux
 alias v="NVIM_APPNAME=nvim nvim"
 alias lv="NVIM_APPNAME=LazyVim nvim"
 alias cc="claude"
 alias ls="eza -a -1 -l -F --icons --group-directories-first"
 alias ..="cd .."
-alias unstow="stow -D"
+{{ if eq .chezmoi.os "darwin" -}}
 alias vps="ssh root@179.236.247.241"
 alias tvps="ssh vps"
+{{- end }}
 
 function e() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -57,12 +58,14 @@ function ff() {
     --bind 'enter:become(nvim {1} +{2})' \
 }
 
+{{ if eq .chezmoi.os "darwin" -}}
 alias bi="brew install"
 alias bup="brew upgrade"
 alias bui="brew uninstall"
 alias bsr="brew services restart"
 alias blv="brew leaves"
 alias bli="brew list"
+{{- end }}
 
 alias ga="git add"
 alias gb="git branch"

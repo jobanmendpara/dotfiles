@@ -14,6 +14,8 @@
 [core]
   editor = "nvim"
 	excludes = ~/.gitignore
-	excludesfile = /Users/jobanmendpara/.gitignore_global
+	excludesfile = {{ .chezmoi.homeDir }}/.gitignore_global
+{{ if eq .chezmoi.os "darwin" -}}
 [url "git@github.com:"]
 	insteadOf = https://github.com/
+{{- end }}

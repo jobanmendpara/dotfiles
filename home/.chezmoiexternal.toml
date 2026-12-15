@@ -1,0 +1,13 @@
+# Plain git checkouts chezmoi keeps cloned (replaces the nvim submodule and tools.txt).
+# Do not run Zap's own installer: it replaces ~/.zshrc.
+[".config/nvim"]
+    type = "git-repo"
+    url = "https://github.com/jobanmendpara/nvim.git"
+    refreshPeriod = "168h"
+
+[".local/share/zap"]
+    type = "git-repo"
+    url = "https://github.com/zap-zsh/zap.git"
+    refreshPeriod = "168h"
+    [".local/share/zap".clone]
+        args = ["--branch", "release-v1"]
