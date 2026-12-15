@@ -1,0 +1,11 @@
+# d: trash via trash-any (macOS Trash locally, trash-cli on ~/mnt network mounts).
+# Yazi's built-in trash (d) cannot work on a mount without a Trash. D stays permanent delete.
+[[mgr.prepend_keymap]]
+on   = "d"
+run  = "shell -- trash-any %s"
+desc = "Trash (mount-aware)"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "s" ]
+run  = "cd sftp://vps"
+desc = "Go to the VPS (sftp)"

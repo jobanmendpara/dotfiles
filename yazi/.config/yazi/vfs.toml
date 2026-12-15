@@ -1,0 +1,9 @@
+# Yazi virtual filesystems. Use: `yazi sftp://vps` or the `gs` key (see keymap.toml).
+# The SSH key lives in the 1Password agent (same as ~/.ssh/config), so point at its
+# socket explicitly: Yazi otherwise uses $SSH_AUTH_SOCK, which can be another agent
+# (e.g. Rex's) that holds no keys.
+[sftp.vps]
+host           = "100.76.64.104"   # Tailscale address of the VPS
+user           = "jobanmendpara"
+port           = 22
+identity_agent = "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
