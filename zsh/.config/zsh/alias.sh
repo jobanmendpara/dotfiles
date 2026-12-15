@@ -1,4 +1,4 @@
-alias rm=trash
+alias rm="trash-any"   # bin/trash-any: macOS trash locally, trash-put under ~/mnt/
 alias v="NVIM_APPNAME=nvim nvim"
 alias lv="NVIM_APPNAME=LazyVim nvim"
 alias cc="claude"
