@@ -1,68 +1,207 @@
-# Mac fresh-install kit
+# dotfiles
 
-Follow `CHECKLIST.md` in order. Tick steps and add notes as you go, then hand it back for review before wiping (step 23).
+My shell, editor and app config for two machines, managed with [chezmoi](https://www.chezmoi.io/):
 
-## Scripts
-| File | When | What |
-|---|---|---|
-| `backup.sh` | before wipe | Read-only audit. Writes `review/*.tsv`, every row `keep`. Changes nothing. |
-| `approve.sh` | before wipe, once | Builds `homebrew/Brewfile`, `repos.txt`, `dotfiles.manifest`, `secrets.manifest` from your reviewed lists. Only rows marked `drop` are left out; blank or mistyped values are kept and warned about. Rows left out go in `dropped.txt`. Refuses to overwrite existing output unless `FORCE=1`. |
-| `install.sh` | new Mac | Xcode CLT, Homebrew, `brew bundle` from `homebrew/Brewfile`, `chezmoi apply`, `macos.sh`. Re-runnable. `--check` is a dry run. Replaces the old `install.sh`. |
-| `restore-secrets.sh` | new Mac | 1Password SSH agent config, `.env` files, via `op`. Prints no secret values. |
-| `clone-developer.sh` | new Mac | Clones every repo in `repos.txt` into `~/Developer`. |
-| `macos.sh` | via install.sh | Dock/Finder/keyboard defaults. Edit to match `review/defaults.txt`. |
-| `bin/dotfiles-drift` | monthly | Lists installed apps that aren't in the Brewfile. |
-| `shell/brewadd.sh` | shell rc | `brewadd`, `caskadd`, `masadd <id> <name>`: install and record in the Brewfile. `brewrm`, `caskrm`, `masrm <id>`: uninstall and delete the line (refuse if not listed). The add helpers offer to record a third-party tap (asks first; a tap is trusted code) and refuse duplicates; the rm helpers offer to drop the tap line. |
+- **M1 MacBook Pro**: everything, including Homebrew apps, macOS defaults, AeroSpace, Karabiner and Raycast.
+- **Ubuntu VPS**: the same zsh, git, yazi, lazygit and nvim setup, with CLI tools installed by mise.
 
-## Move into the dotfiles repo
-`~/dotfiles` is a chezmoi repo (`.chezmoiroot` points at `home/`, so scripts, the Brewfile and this README stay outside the dotfiles tree). `approve.sh` writes `out/homebrew/Brewfile`, so copying `out/*` into `~/dotfiles` updates `homebrew/Brewfile` in place. Copy the scripts next to it (this replaces the old `install.sh`; git history keeps it), then commit and push. 
+The repo also holds the scripts used to wipe and restore the Mac (last done December 2026).
 
-nvim is not in this repo: `home/.chezmoiexternal.toml` clones it (public https url) on every machine.
+**Contents**
+1. [How the repo is laid out](#how-the-repo-is-laid-out)
+2. [Day-to-day use](#day-to-day-use)
+3. [Installing and removing programs on the Mac](#installing-and-removing-programs-on-the-mac)
+4. [Setting up a new Mac](#setting-up-a-new-mac)
+5. [Setting up the VPS](#setting-up-the-vps)
+6. [Wiping and restoring the Mac](#wiping-and-restoring-the-mac)
+7. [Script reference](#script-reference)
+8. [Troubleshooting](#troubleshooting)
+
+---
+
+## How the repo is laid out
+
+`.chezmoiroot` points chezmoi at `home/`, so only `home/` is rendered into `$HOME`. Everything else (scripts, the Brewfile, this README) stays in the repo and never lands in your home folder.
+
+```
+home/                      chezmoi source: becomes ~ on every machine
+  dot_zshrc.tmpl           -> ~/.zshrc
+  dot_gitconfig.tmpl       -> ~/.gitconfig
+  dot_aerospace.toml       -> ~/.aerospace.toml (Mac only)
+  dot_local/bin/           -> ~/.local/bin (trash-any)
+  private_dot_config/      -> ~/.config (zsh, yazi, lazygit, mise, karabiner/raycast symlinks)
+  .chezmoiexternal.toml    git repos chezmoi clones: nvim config, Zap
+  .chezmoiignore           what each OS skips
+  run_onchange_after_...   Linux package installer
+homebrew/Brewfile          every Mac app and CLI tool
+macos-apps/                Karabiner and Raycast config (symlinked, see below)
+shell/brewadd.sh           brewadd / brewrm helpers
+bin/dotfiles-drift         finds installs missing from the Brewfile
+install.sh, macos.sh       new-Mac bootstrap
+restore-secrets.sh         SSH agent + .env files from 1Password
+clone-developer.sh         clones every repo in repos.txt into ~/Developer
+repos.txt, secrets.manifest  lists the two scripts above read
+backup.sh, approve.sh      pre-wipe audit (see "Wiping and restoring")
+CHECKLIST.md               the Dec 2026 wipe/restore plan, ticked off
+```
+
+Things worth knowing:
+
+- **chezmoi file names.** `dot_` becomes `.`, `private_` makes it owner-only, `executable_` sets the x bit, `.tmpl` means it is a Go template. `symlink_` makes a symlink.
+- **Applied files are copies, not symlinks.** Editing `~/.zshrc` directly does not change the repo. See [Day-to-day use](#day-to-day-use).
+- **Mac vs Linux.** Templates branch on `{{ if eq .chezmoi.os "darwin" }}`. Mac-only: AeroSpace, Karabiner, Raycast, yazi's `vfs.toml` (SFTP to the VPS), brew aliases and paths, the `vps`/`tvps` aliases. Linux-only: the mise config.
+- **Karabiner and Raycast** rewrite their own config files, so `~/.config/karabiner` and `~/.config/raycast` are symlinks into `macos-apps/` (via `home/private_dot_config/symlink_*.tmpl`). Changes the apps make show up in `git status` right away; commit them when you want to keep them.
+- **nvim is a separate repo** ([jobanmendpara/nvim](https://github.com/jobanmendpara/nvim)). chezmoi clones it into `~/.config/nvim` and refreshes it weekly. Commit nvim changes in that repo, not here.
+- **Zap** (zsh plugin manager) is also cloned by chezmoi into `~/.local/share/zap`. Plugins are the `plug` lines in `home/dot_zshrc.tmpl`.
+
+## Day-to-day use
+
+### Change a config file
+
+The preferred way is to edit the source and apply:
+
+```sh
+chezmoi edit ~/.zshrc --apply     # opens home/dot_zshrc.tmpl, applies on save
+# or edit files under ~/dotfiles/home/ yourself, then:
+chezmoi diff                      # preview
+chezmoi apply
+```
+
+If you already edited the live file (`~/.zshrc`, `~/.config/...`), pull the change back into the repo:
+
+```sh
+chezmoi re-add ~/.zshrc
+```
+
+`re-add` does not work on templates (`.tmpl`). For those, copy your change into the file under `home/` by hand, then `chezmoi apply`.
+
+Then commit and push from `~/dotfiles` as usual (`lg` opens lazygit).
+
+### Add a new dotfile
+
+```sh
+chezmoi add ~/.config/foo/config.toml          # copies it into home/private_dot_config/foo/
+chezmoi add --template ~/.config/foo/bar.conf  # if it needs Mac/Linux differences
+```
+
+If it should only exist on one OS, add it to `home/.chezmoiignore`.
+
+### Pull changes made on the other machine
+
+```sh
+chezmoi update     # git pull in ~/dotfiles, then apply
+```
+
+### Useful shell shortcuts (from `home/private_dot_config/zsh/alias.sh.tmpl`)
+
+| Command | Does |
+|---|---|
+| `e` | yazi; `Q` quits and cds into the folder you were in, `q` stays put |
+| `v` / `lv` | nvim / LazyVim |
+| `ft [query]` | live ripgrep over file contents, Enter opens the hit in nvim |
+| `ff [query]` | fuzzy file finder, Enter opens in nvim |
+| `mk path` / `mkcd path/` | create a file (or folder with a trailing `/`), parents included |
+| `rm` | moves to the Trash instead of deleting (`trash-any`; `trash-put` on Linux and under `~/mnt/`). Use `command rm` to really delete. |
+| `lg`, `gs`, `ga`, `gcm`, ... | lazygit and git shorthands |
+| `s` | restart zsh (`exec zsh`) |
+| `vps` / `tvps` | SSH to the VPS (`tvps` uses the `Host vps` entry, so agent forwarding works) |
+
+## Installing and removing programs on the Mac
+
+`homebrew/Brewfile` is the single list of everything installed on the Mac. Keep it current with the helpers from `shell/brewadd.sh` (`.zshrc` already sources it):
+
+```sh
+brewadd ripgrep        # brew install + add a line to the Brewfile
+caskadd firefox        # same for a cask
+masadd 497799835 Xcode # App Store app by id
+brewrm ripgrep         # uninstall + remove its line (caskrm, masrm <id> too)
+```
+
+The add helpers refuse duplicates and ask before recording a third-party tap (a tap is trusted code). Commit the Brewfile afterwards.
+
+Once a month or so, run `dotfiles-drift` (it is on your PATH via `~/dotfiles/bin`). It lists anything installed that is not in the Brewfile, so you can either record it or uninstall it. It changes nothing.
+
+On the VPS, add a tool by adding a line to `home/private_dot_config/mise/config.toml` and running `chezmoi apply`; the install script re-runs whenever that file changes.
 
 ## Setting up a new Mac
-Order learned on the real restore (Dec 2026). The app and SSH agent come first because everything else needs your GitHub key.
-1. Sign in to the App Store. Run `xcode-select --install`.
-2. Download the 1Password app by hand and sign in. It is not in the Brewfile: Homebrew cannot adopt it (macOS protects the app, `chgrp: Operation not permitted`). Settings > Developer: turn on **Integrate with 1Password CLI** and **Use the SSH agent**.
-3. Clone with the agent for that one command:
-   `SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" git clone git@github.com:jobanmendpara/dotfiles.git ~/dotfiles`
-4. In the same terminal, before the first run: `sudo xcodebuild -license accept` (Xcode comes from the App Store; until you accept, every `brew` build fails) (`install.sh` now taps and trusts the Brewfile's taps itself; if Homebrew 7 still says `untrusted tap`, run `brew trust <tap>` by hand). If `brew` is not found, run `eval "$(/opt/homebrew/bin/brew shellenv)"`.
-5. `cd ~/dotfiles && ./install.sh`. `--check` stops at "Homebrew: MISSING" on a blank Mac; that is normal. Re-run `install.sh` after any failure.
-   chezmoi also clones the Zap zsh plugin manager into `~/.local/share/zap` (branch `release-v1`, see `home/.chezmoiexternal.toml`). **Never run Zap's own installer** (`zsh <(curl … zap … install.zsh)`) on this setup: without `--keep` it moves `~/.zshrc` aside and writes a template over it. If that happened, `chezmoi apply --force` puts the managed file back. The first new tab after a restore downloads Zap's plugins (the `plug` lines in `zsh/.zshrc`), so it needs network and takes a moment.
-6. In a new terminal tab: `op signin`, then `op whoami`, then `./restore-secrets.sh`, then `./clone-developer.sh` (it clones into the folder `restore-secrets.sh` already made for `.env`, and leaves `.env` alone).
-   Docker Desktop: open it once; its CLI links land in `~/.docker/bin`, which `home/dot_zshrc.tmpl` puts on the path.
-   Node: myvgc needs Node `^24.11`. Install `node@24` (`brewadd node@24`), keep `/opt/homebrew/opt/node@24/bin(N)` above the Homebrew entry in the zsh `path=( … )`, then `corepack enable` for pnpm (Node 24 ships corepack; Node 26 does not). Run `corepack enable` again after a `brew upgrade node@24`.
-7. Restore the myvgc database from the 1Password Document `myvgc-db-dump` (see the myvgc README, Backing up and restoring).
-8. Import the Raycast `.rayconfig` by hand (its password is in 1Password).
 
-## Adding a program later
-`brewadd <name>` (or `caskadd`, `masadd`), then commit the Brewfile. To drop one: `brewrm <name>` (or `caskrm`, `masrm <id>`), then commit. Add `source ~/dotfiles/shell/brewadd.sh` and `~/dotfiles/bin` to your shell setup. Run `dotfiles-drift` now and then to catch anything installed without it.
+This is the order that worked on the real restore. 1Password comes first because everything after it needs your GitHub SSH key.
 
-## Not tested
-Written and tested on Linux with stub `brew`/`xcode-select`. Not yet run against real Homebrew, `mas`, `defaults` or `op`, so do a dry run on the Mac (`backup.sh`, `approve.sh`, `install.sh --check`) before relying on it.
+1. **App Store and CLT.** Sign in to the App Store. Run `xcode-select --install`.
+2. **1Password.** Download the app by hand from 1password.com and sign in. (It is not in the Brewfile: Homebrew cannot adopt the app because macOS protects it.) In Settings > Developer, turn on **Integrate with 1Password CLI** and **Use the SSH agent**.
+3. **Clone this repo** using the 1Password agent for this one command:
+   ```sh
+   SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" \
+     git clone git@github.com:jobanmendpara/dotfiles.git ~/dotfiles
+   ```
+4. **Accept the Xcode license** if Xcode is installed: `sudo xcodebuild -license accept`. Until you do, every `brew` build fails.
+5. **Run the installer:**
+   ```sh
+   cd ~/dotfiles && ./install.sh
+   ```
+   It installs Homebrew, taps and trusts the Brewfile's taps, runs `brew bundle`, writes `~/.config/chezmoi/chezmoi.toml` (`sourceDir = ~/dotfiles`), runs `chezmoi apply` (which also clones nvim and Zap) and applies `macos.sh`. It is safe to re-run after any failure. `./install.sh --check` is a dry run; on a blank Mac it stops at "Homebrew: MISSING", which is normal.
+6. **Open a new terminal tab** (the first one downloads Zap's plugins, so it needs network), then restore secrets and repos:
+   ```sh
+   op signin && op whoami
+   ./restore-secrets.sh      # ~/.ssh/config for the 1Password agent, .env files from secrets.manifest
+   ./clone-developer.sh      # every repo in repos.txt into ~/Developer
+   ```
+7. **Hand-only steps:**
+   - Open Docker Desktop once so it links its CLI into `~/.docker/bin`.
+   - Node for myvgc: `brewadd node@24`, keep `/opt/homebrew/opt/node@24/bin` above Homebrew in the zsh `path=(...)`, then `corepack enable` (again after every `brew upgrade node@24`).
+   - Restore the myvgc database from the 1Password document `myvgc-db-dump` (see the myvgc README).
+   - Import the Raycast `.rayconfig` (password is in 1Password).
+   - Tweak `macos.sh` if any Dock, Finder or keyboard setting feels off, and re-run it.
 
-## chezmoi layout and daily use
-- Edit files in `home/` (names follow chezmoi: `dot_zshrc.tmpl` becomes `~/.zshrc`, `*.tmpl` files are Go templates, `.chezmoiignore` lists what each OS skips). Then `chezmoi apply`. Edit-in-place shortcut: `chezmoi edit ~/.zshrc --apply`.
-- Applied files are **copies**, not symlinks. If you change `~/.zshrc` directly, pull it back with `chezmoi re-add ~/.zshrc`. `chezmoi diff` shows what an apply would change.
-- OS differences use `{{ if eq .chezmoi.os "darwin" }}`. Mac-only: aerospace, karabiner, raycast, yazi's `vfs.toml`, brew aliases and paths.
-- Karabiner and Raycast rewrite their own config, so `~/.config/karabiner` and `~/.config/raycast` are symlinks into `macos-apps/` (via `home/private_dot_config/symlink_*.tmpl`) rather than copies.
-- `chezmoi` needs `sourceDir = "~/dotfiles"` in `~/.config/chezmoi/chezmoi.toml`; `install.sh` writes it.
+## Setting up the VPS
 
-## Setting up the VPS (Ubuntu)
-The Linux side gets the same zsh/git/yazi/lazygit/nvim config. `home/private_dot_config/mise/config.toml` lists the CLI tools (bat, eza, fzf, lazygit, neovim, ripgrep, yazi, zoxide) and `home/run_onchange_after_install-packages-linux.sh.tmpl` installs apt basics (zsh, git, git-lfs, trash-cli), mise, then those tools. It re-runs only when the mise config changes.
 ```sh
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
-~/.local/bin/chezmoi init --apply jobanmendpara/dotfiles   # needs sudo for apt
+~/.local/bin/chezmoi init --apply jobanmendpara/dotfiles   # asks for sudo for apt
 chsh -s "$(command -v zsh)"
 ```
-Add a tool on the VPS by adding a line to `home/private_dot_config/mise/config.toml` and committing.
 
-## Migrating an existing Stow setup (one time, on the Mac)
-Stow left symlinks in `$HOME`; remove them before the first apply, then keep the old nvim checkout safe:
-```sh
-cd ~/dotfiles
-git -C nvim/.config/nvim status                       # make sure nothing is uncommitted or unpushed
-command rm ~/.zshrc ~/.gitconfig ~/.aerospace.toml ~/.config/{karabiner,lazygit,nvim,raycast,yazi,zsh}   # symlinks only
-mkdir -p ~/.config/chezmoi && echo "sourceDir = \"$HOME/dotfiles\"" > ~/.config/chezmoi/chezmoi.toml
-chezmoi diff && chezmoi apply
-command rm -rf nvim .git/modules/nvim                         # old submodule checkout, now cloned by chezmoi
-```
+The apply installs apt basics (zsh, git, git-lfs, trash-cli, build tools), then mise, then the tools in `home/private_dot_config/mise/config.toml` (bat, eza, fzf, lazygit, neovim, ripgrep, yazi, zoxide). On the VPS the chezmoi source lives in `~/.local/share/chezmoi`, so use `chezmoi cd` to get to it.
+
+## Wiping and restoring the Mac
+
+Do this when you want a clean reinstall without losing anything. `CHECKLIST.md` is the full plan from December 2026; copy its checklist section and follow it again. In short:
+
+1. **Audit (read-only).** `./backup.sh` writes lists to `review/`: every git repo under `~/Developer` (with warnings for uncommitted, unpushed or remote-less work), secret-looking files (`.env`, keys, local databases, names only), Homebrew formulae and casks, App Store apps, and your current macOS defaults. Every row starts as `keep`.
+2. **Review.** In each `review/*.tsv`, change the first column to `drop` for anything you do not want back. Fix every WARN line (push, commit, or decide to drop).
+3. **Approve.** `./approve.sh` turns the reviewed lists into `out/homebrew/Brewfile`, `out/repos.txt`, `out/secrets.manifest` and `out/dotfiles.manifest`, and lists what you dropped in `out/dropped.txt`. It refuses to overwrite earlier output unless you run it with `FORCE=1`.
+4. **Back up.**
+   - Copy `out/*` over the repo files (this updates `homebrew/Brewfile` in place), commit and push. From then on these lists are edited by hand.
+   - Push every repo under `~/Developer`.
+   - SSH keys go into 1Password as SSH Key items, so the agent serves them and nothing sits on disk.
+   - Each file in `secrets.manifest` goes into 1Password as a Document titled `<repo>/<filename>` (the second column).
+   - Export Raycast (Settings > Advanced > Export) and keep the `.rayconfig` and its password off the Mac.
+   - Dump the myvgc database (`pg_dump`, check with `pg_restore --list`) and store it off the Mac; the Docker volume is lost on wipe. Commands are in the myvgc README.
+   - Copy the `review/defaults.txt` values you care about into `macos.sh`.
+5. **Pre-wipe gate.** Re-run `./backup.sh` and confirm no new WARN lines. In a scratch clone of this repo, `brew bundle check --file=homebrew/Brewfile`. Open each 1Password item you will need. Make sure you can sign in to 1Password without this Mac (a second device, or the Secret Key and password in hand). Then sign out of iCloud, Messages and app licences.
+6. **Wipe** (System Settings > General > Transfer or Reset > Erase All Content and Settings).
+7. **Restore** with [Setting up a new Mac](#setting-up-a-new-mac), then verify: `brew bundle check`, `ssh -T git@github.com`, a restored `.env`, and `git status` in a sample repo.
+
+## Script reference
+
+| Script | Run it | What it does |
+|---|---|---|
+| `install.sh [--check]` | new Mac, any time | Xcode CLT, Homebrew, trust taps, `brew bundle`, chezmoi config + apply, `macos.sh`. Idempotent. |
+| `macos.sh` | via `install.sh`, or alone | Dock, Finder and keyboard `defaults`. Edit freely. |
+| `restore-secrets.sh` | new Mac, after `op signin` | Points `~/.ssh/config` at the 1Password agent; writes each file in `secrets.manifest` from 1Password. Prints no secret values. |
+| `clone-developer.sh` | new Mac | Clones `repos.txt` into `~/Developer`; skips existing clones, clones into folders that already hold a `.env`. |
+| `bin/dotfiles-drift` | monthly | Lists Homebrew and App Store installs not in the Brewfile. Read-only. |
+| `shell/brewadd.sh` | sourced by `.zshrc` | `brewadd`, `caskadd`, `masadd`, `brewrm`, `caskrm`, `masrm`. |
+| `backup.sh` | before a wipe | Read-only audit into `review/`. |
+| `approve.sh` | before a wipe | Builds the Brewfile and manifests from `review/` into `out/`. |
+
+File formats: `repos.txt` is `<path under ~/Developer><TAB><remote url>`. `secrets.manifest` is `<path under ~/Developer><TAB><1Password document title>`. Lines starting with `#` are ignored.
+
+## Troubleshooting
+
+- **`brew: command not found`** right after installing Homebrew: `eval "$(/opt/homebrew/bin/brew shellenv)"`.
+- **`untrusted tap`** from Homebrew: `brew trust <tap>`, then re-run `./install.sh`.
+- **`chezmoi apply` fails because a file is in the way:** look at `chezmoi diff`, move the file aside, apply again. `chezmoi apply --force` overwrites.
+- **`~/.zshrc` was replaced by a template:** someone ran Zap's own installer. Never run it here; `chezmoi apply --force` restores the managed file.
+- **`git clone` asks for a password or is refused:** the 1Password SSH agent is off, or `~/.ssh/config` is not set yet. Turn on Settings > Developer > Use the SSH agent, and use the `SSH_AUTH_SOCK=...` clone above until `restore-secrets.sh` has run.
+- **`chezmoi` can't find the source on the Mac:** `~/.config/chezmoi/chezmoi.toml` must contain `sourceDir = "/Users/<you>/dotfiles"`. `install.sh` writes it.
