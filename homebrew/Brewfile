@@ -1,8 +1,6 @@
 tap "1password/tap"
-tap "nikitabobko/tap"
-tap "wontaeyang/hrm"
-tap "felixkratz/formulae"
 tap "macos-fuse-t/cask"
+tap "oven-sh/bun"
 brew "bat"
 brew "btop"
 brew "chezmoi"
@@ -20,7 +18,6 @@ brew "ripgrep"
 brew "trash-cli"
 brew "zoxide"
 cask "1password-cli"
-cask "aerospace"
 cask "busyCal"
 cask "busyContacts"
 cask "claude-code"
@@ -36,12 +33,12 @@ mas "Paprika Recipe Manager 3", id: 1303222628
 mas "Xcode", id: 497799835
 brew "pnpm" # npm alternative
 brew "node@24" # 
-cask "hrm" # home row mods
 brew "rex-app" # terminal of choice
 brew "yazi" # terminal file explorer
 cask "dimble" # menubar management
-brew "borders" # window management borders
 cask "betterdisplay" # monitor scaling options
-cask "last-window-quits" # quit app if last window closes
 cask "fuse-t" # needed for vfs mounting
 cask "fuse-t-sshfs" # mounting vfs
+cask "vorssaint" # macos utils
+brew "bun" # js runtime
+cask "omniwm" # tiling manager

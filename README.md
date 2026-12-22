@@ -2,7 +2,7 @@
 
 My shell, editor and app config for two machines, managed with [chezmoi](https://www.chezmoi.io/):
 
-- **M1 MacBook Pro**: everything, including Homebrew apps, macOS defaults, AeroSpace, Karabiner and Raycast.
+- **M1 MacBook Pro**: everything, including Homebrew apps, macOS defaults, OmniWM, Karabiner and Raycast.
 - **Ubuntu VPS**: the same zsh, git, yazi, lazygit and nvim setup, with CLI tools installed by mise.
 
 The repo also holds the scripts that set up a fresh Mac (last used December 2026).
@@ -26,14 +26,13 @@ The repo also holds the scripts that set up a fresh Mac (last used December 2026
 home/                      chezmoi source: becomes ~ on every machine
   dot_zshrc.tmpl           -> ~/.zshrc
   dot_gitconfig.tmpl       -> ~/.gitconfig
-  dot_aerospace.toml       -> ~/.aerospace.toml (Mac only)
   dot_local/bin/           -> ~/.local/bin (trash-any)
-  private_dot_config/      -> ~/.config (zsh, yazi, lazygit, mise, karabiner/raycast symlinks)
+  private_dot_config/      -> ~/.config (zsh, yazi, lazygit, mise, karabiner/raycast/omniwm symlinks)
   .chezmoiexternal.toml    git repos chezmoi clones: nvim config, Zap
   .chezmoiignore           what each OS skips
   run_onchange_after_...   Linux package installer
 homebrew/Brewfile          every Mac app and CLI tool
-macos-apps/                Karabiner and Raycast config (symlinked, see below)
+macos-apps/                Karabiner, Raycast and OmniWM config (symlinked, see below)
 shell/brewadd.sh           brewadd / brewrm helpers
 bin/dotfiles-drift         finds installs missing from the Brewfile
 install.sh, macos.sh       new-Mac bootstrap
@@ -46,8 +45,9 @@ Things worth knowing:
 
 - **chezmoi file names.** `dot_` becomes `.`, `private_` makes it owner-only, `executable_` sets the x bit, `.tmpl` means it is a Go template. `symlink_` makes a symlink.
 - **Applied files are copies, not symlinks.** Editing `~/.zshrc` directly does not change the repo. See [Day-to-day use](#day-to-day-use).
-- **Mac vs Linux.** Templates branch on `{{ if eq .chezmoi.os "darwin" }}`. Mac-only: AeroSpace, Karabiner, Raycast, yazi's `vfs.toml` (SFTP to the VPS), brew aliases and paths, the `vps`/`tvps` aliases. Linux-only: the mise config.
+- **Mac vs Linux.** Templates branch on `{{ if eq .chezmoi.os "darwin" }}`. Mac-only: OmniWM, Karabiner, Raycast, yazi's `vfs.toml` (SFTP to the VPS), brew aliases and paths, the `vps`/`tvps` aliases. Linux-only: the mise config.
 - **Karabiner and Raycast** rewrite their own config files, so `~/.config/karabiner` and `~/.config/raycast` are symlinks into `macos-apps/` (via `home/private_dot_config/symlink_*.tmpl`). Changes the apps make show up in `git status` right away; commit them when you want to keep them.
+- **OmniWM** works the same way, but only `settings.luau` and `init.luau` in `~/.config/omniwm` are symlinks, into `macos-apps/omniwm/`. The app's Settings window edits `settings.luau`; `init.luau` is written by hand and holds the shortcuts carried over from AeroSpace.
 - **nvim is a separate repo** ([jobanmendpara/nvim](https://github.com/jobanmendpara/nvim)). chezmoi clones it into `~/.config/nvim` and refreshes it weekly. Commit nvim changes in that repo, not here.
 - **Zap** (zsh plugin manager) is also cloned by chezmoi into `~/.local/share/zap`. Plugins are the `plug` lines in `home/dot_zshrc.tmpl`.
 
