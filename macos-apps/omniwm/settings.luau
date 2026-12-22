@@ -182,7 +182,7 @@ local settings: OmniWMSettings = {
             bottom = 10,
             left = 10,
             right = 10,
-            top = 40,
+            top = 10,
         },
         size = 10,
     },
@@ -1303,7 +1303,7 @@ local settings: OmniWMSettings = {
         showSharedEdgePreviews = false,
         shrinkToFit = false,
         singleWindowFit = "fill",
-        visibleContainerCount = 2,
+        visibleContainerCount = 1,
     },
     overview = {
         backdrop = {

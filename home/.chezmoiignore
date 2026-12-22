@@ -1,6 +1,5 @@
 # Mac-only: app configs, window manager, yazi's SFTP-to-the-VPS entry.
 {{ if ne .chezmoi.os "darwin" -}}
-.aerospace.toml
 .config/karabiner
 .config/omniwm
 .config/raycast
