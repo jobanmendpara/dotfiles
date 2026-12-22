@@ -94,7 +94,7 @@ chezmoi update     # git pull in ~/dotfiles, then apply
 | Command | Does |
 |---|---|
 | `e` | yazi; `Q` quits and cds into the folder you were in, `q` stays put |
-| `v` / `lv` | nvim / LazyVim |
+| `v` | nvim |
 | `ft [query]` | live ripgrep over file contents, Enter opens the hit in nvim |
 | `ff [query]` | fuzzy file finder, Enter opens in nvim |
 | `mk path` / `mkcd path/` | create a file (or folder with a trailing `/`), parents included |
