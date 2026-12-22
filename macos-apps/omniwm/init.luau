@@ -8,8 +8,6 @@ type Direction = "left" | "down" | "up" | "right"
 local directions: { [string]: Direction } = { H = "left", J = "down", K = "up", L = "right" }
 
 for key, direction in directions do
-    wm.keymap.set("Control+Option+" .. key, cmd.focus(direction))
-
     -- Swap with the neighbouring tile, as AeroSpace's `move` does. OmniWM's own `move`
     -- groups the two windows as tabs instead; that is H/J/K/L in service mode below.
     wm.keymap.set("Control+Option+Shift+" .. key, function(ctx)
@@ -20,14 +18,6 @@ for key, direction in directions do
         end
     end, { label = "Swap " .. direction })
 end
-
--- resize smart -50 / +50. OmniWM moves the split by a fixed step, not by points.
-wm.keymap.set("Control+Option+Minus", function(ctx)
-    wm.dispatch(if ctx.layout == "niri" then cmd.setContainerPrimarySpan("-5%") else cmd.resizeFocused("shrink"))
-end, { label = "Shrink window" })
-wm.keymap.set("Control+Option+Equal", function(ctx)
-    wm.dispatch(if ctx.layout == "niri" then cmd.setContainerPrimarySpan("+5%") else cmd.resizeFocused("grow"))
-end, { label = "Grow window" })
 
 wm.keymap.set("Control+Option+N", cmd.switchWorkspace("next"))
 wm.keymap.set("Control+Option+P", cmd.switchWorkspace("prev"))

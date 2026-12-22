@@ -149,6 +149,8 @@ local settings: OmniWMSettings = {
             "applications",
             "commands",
             "files",
+            "menu",
+            "clipboard",
         },
         unifiedSearch = false,
     },
@@ -192,14 +194,14 @@ local settings: OmniWMSettings = {
         focusBorderFadeInDuration = 0.12,
         hotkeysEnabled = true,
         hyperKeyModifiers = "Control+Option+Shift+Command",
-        ipcEnabled = false,
+        ipcEnabled = true,
         pausePalettePasteDuringSecureInput = true,
         preventSleepEnabled = false,
         restoreReopenedAppWindows = false,
         showSecureInputExplanation = true,
         slideWorkspaceSwitches = false,
         systemHyperTrigger = "None",
-        tileSettingsWindow = false,
+        tileSettingsWindow = true,
         updateChecksEnabled = true,
         workspaceAutoBackAndForth = false,
         workspaceSlideDirection = "swipe",
@@ -232,8 +234,10 @@ local settings: OmniWMSettings = {
     },
     hiddenBar = {
         enabled = true,
-        hiddenBundleIDs = {},
-        nativeMenuBundleIDs = {},
+        hiddenBundleIDs = {
+        },
+        nativeMenuBundleIDs = {
+        },
         rehideIntervalSeconds = 5,
     },
     hotkeys = {
@@ -678,7 +682,7 @@ local settings: OmniWMSettings = {
             id = "moveWindowToMonitor.down",
         },
         {
-            binding = "Option+Return",
+            binding = "Control+Option+Return",
             id = "toggleFullscreen",
         },
         {
@@ -830,11 +834,11 @@ local settings: OmniWMSettings = {
             id = "moveColumnToIndex.9",
         },
         {
-            binding = "Option+Period",
+            binding = "Control+Option+Shift+Equal",
             id = "cycleSizeForward",
         },
         {
-            binding = "Option+Comma",
+            binding = "Control+Option+Minus",
             id = "cycleSizeBackward",
         },
         {
@@ -862,7 +866,7 @@ local settings: OmniWMSettings = {
             id = "expandContainerToAvailablePrimarySpan",
         },
         {
-            binding = "Hyper+R",
+            binding = "Unassigned",
             id = "resetWindowSecondarySpan",
         },
         {
@@ -890,7 +894,7 @@ local settings: OmniWMSettings = {
             id = "resizeWindowSecondarySpan.grow",
         },
         {
-            binding = "Option+Shift+B",
+            binding = "Control+Option+Equal",
             id = "balanceSizes",
         },
         {
@@ -898,11 +902,11 @@ local settings: OmniWMSettings = {
             id = "moveToRoot",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+V",
             id = "toggleSplit",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Shift+V",
             id = "swapSplit",
         },
         {
@@ -1194,7 +1198,7 @@ local settings: OmniWMSettings = {
             id = "rescueOffscreenWindows",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Shift+F",
             id = "toggleFocusedWindowFloating",
         },
         {
@@ -1238,7 +1242,7 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Option+Shift+L",
+            binding = "Control+Option+L",
             id = "toggleWorkspaceLayout",
         },
         {
@@ -1258,9 +1262,9 @@ local settings: OmniWMSettings = {
         appFolders = {},
         cliFolders = {},
         entries = {},
-        shell = "system",
+        shell = "zsh",
         shellExecutable = "",
-        terminal = "terminal",
+        terminal = "builtIn",
     },
     monitorBarOverrides = {},
     monitorBorderOverrides = {},
@@ -1383,19 +1387,22 @@ local settings: OmniWMSettings = {
         widgets = {},
     },
     statusBar = {
-        enabled = false,
+        enabled = true,
         pillStyle = false,
         showAllMonitors = false,
         showAppNames = false,
         showIcon = true,
-        showLayout = false,
+        showLayout = true,
         showStateBadges = true,
-        showWorkspaceName = false,
+        showWorkspaceName = true,
         useWorkspaceId = false,
     },
     statusMenu = {
-        hiddenControls = {},
-        hiddenMenuItems = {},
+        hiddenControls = {
+        },
+        hiddenMenuItems = {
+            "sponsors",
+        },
         showControlHelp = true,
         showControls = true,
         showMenuItems = true,
@@ -1416,7 +1423,8 @@ local settings: OmniWMSettings = {
         deduplicateAppIcons = false,
         edgeReveal = true,
         enabled = true,
-        excludedBundleIDs = {},
+        excludedBundleIDs = {
+        },
         fullWidth = false,
         fullWidthIgnoresDock = false,
         fullWidthNotchMode = "rightOfNotch",
@@ -1447,7 +1455,7 @@ local settings: OmniWMSettings = {
     workspaces = {
         {
             id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
-            layoutType = "default",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -1455,7 +1463,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
-            layoutType = "default",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -1486,20 +1494,18 @@ local settings: OmniWMSettings = {
             name = "5",
         },
         {
-            displayName = "❤️",
             id = "5953F2BF-A378-4266-91B2-287174C4FA4D",
             layoutType = "default",
             monitorAssignment = {
-                type = "secondary",
+                type = "main",
             },
             name = "6",
         },
         {
-            displayName = "🚀",
             id = "A7D5E104-6985-4516-8ED5-07F144F2A33D",
             layoutType = "default",
             monitorAssignment = {
-                type = "secondary",
+                type = "main",
             },
             name = "7",
         },
@@ -1507,7 +1513,7 @@ local settings: OmniWMSettings = {
             id = "0E18F6B0-345A-4078-8B21-33641F07A861",
             layoutType = "default",
             monitorAssignment = {
-                type = "main",
+                type = "secondary",
             },
             name = "8",
         },
@@ -1515,7 +1521,7 @@ local settings: OmniWMSettings = {
             id = "8D4D711C-2B2F-4FEC-86BF-FA952037738A",
             layoutType = "default",
             monitorAssignment = {
-                type = "main",
+                type = "secondary",
             },
             name = "9",
         },
