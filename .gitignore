@@ -2,4 +2,5 @@ Session.vim
 .DS_Store
 node_modules/
 macos-apps/raycast/node-compile-cache/
+macos-apps/raycast/config.json
 macos-apps/karabiner/automatic_backups/
