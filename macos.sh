@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# macOS defaults. review/defaults.txt (from backup.sh) lists your current
-# values for these keys. Edit the values below to match, add your own, and delete
-# anything you don't care about. Safe to re-run.
+# macOS defaults. Edit the values below, add your own, and delete anything you
+# don't care about. Safe to re-run.
 set -euo pipefail
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock tilesize -int 48

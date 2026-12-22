@@ -5,7 +5,7 @@ My shell, editor and app config for two machines, managed with [chezmoi](https:/
 - **M1 MacBook Pro**: everything, including Homebrew apps, macOS defaults, AeroSpace, Karabiner and Raycast.
 - **Ubuntu VPS**: the same zsh, git, yazi, lazygit and nvim setup, with CLI tools installed by mise.
 
-The repo also holds the scripts used to wipe and restore the Mac (last done December 2026).
+The repo also holds the scripts that set up a fresh Mac (last used December 2026).
 
 **Contents**
 1. [How the repo is laid out](#how-the-repo-is-laid-out)
@@ -13,9 +13,8 @@ The repo also holds the scripts used to wipe and restore the Mac (last done Dece
 3. [Installing and removing programs on the Mac](#installing-and-removing-programs-on-the-mac)
 4. [Setting up a new Mac](#setting-up-a-new-mac)
 5. [Setting up the VPS](#setting-up-the-vps)
-6. [Wiping and restoring the Mac](#wiping-and-restoring-the-mac)
-7. [Script reference](#script-reference)
-8. [Troubleshooting](#troubleshooting)
+6. [Script reference](#script-reference)
+7. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -41,8 +40,6 @@ install.sh, macos.sh       new-Mac bootstrap
 restore-secrets.sh         SSH agent + .env files from 1Password
 clone-developer.sh         clones every repo in repos.txt into ~/Developer
 repos.txt, secrets.manifest  lists the two scripts above read
-backup.sh, approve.sh      pre-wipe audit (see "Wiping and restoring")
-CHECKLIST.md               the Dec 2026 wipe/restore plan, ticked off
 ```
 
 Things worth knowing:
@@ -163,25 +160,6 @@ chsh -s "$(command -v zsh)"
 
 The apply installs apt basics (zsh, git, git-lfs, trash-cli, build tools), then mise, then the tools in `home/private_dot_config/mise/config.toml` (bat, eza, fzf, lazygit, neovim, ripgrep, yazi, zoxide). On the VPS the chezmoi source lives in `~/.local/share/chezmoi`, so use `chezmoi cd` to get to it.
 
-## Wiping and restoring the Mac
-
-Do this when you want a clean reinstall without losing anything. `CHECKLIST.md` is the full plan from December 2026; copy its checklist section and follow it again. In short:
-
-1. **Audit (read-only).** `./backup.sh` writes lists to `review/`: every git repo under `~/Developer` (with warnings for uncommitted, unpushed or remote-less work), secret-looking files (`.env`, keys, local databases, names only), Homebrew formulae and casks, App Store apps, and your current macOS defaults. Every row starts as `keep`.
-2. **Review.** In each `review/*.tsv`, change the first column to `drop` for anything you do not want back. Fix every WARN line (push, commit, or decide to drop).
-3. **Approve.** `./approve.sh` turns the reviewed lists into `out/homebrew/Brewfile`, `out/repos.txt`, `out/secrets.manifest` and `out/dotfiles.manifest`, and lists what you dropped in `out/dropped.txt`. It refuses to overwrite earlier output unless you run it with `FORCE=1`.
-4. **Back up.**
-   - Copy `out/*` over the repo files (this updates `homebrew/Brewfile` in place), commit and push. From then on these lists are edited by hand.
-   - Push every repo under `~/Developer`.
-   - SSH keys go into 1Password as SSH Key items, so the agent serves them and nothing sits on disk.
-   - Each file in `secrets.manifest` goes into 1Password as a Document titled `<repo>/<filename>` (the second column).
-   - Export Raycast (Settings > Advanced > Export) and keep the `.rayconfig` and its password off the Mac.
-   - Dump the myvgc database (`pg_dump`, check with `pg_restore --list`) and store it off the Mac; the Docker volume is lost on wipe. Commands are in the myvgc README.
-   - Copy the `review/defaults.txt` values you care about into `macos.sh`.
-5. **Pre-wipe gate.** Re-run `./backup.sh` and confirm no new WARN lines. In a scratch clone of this repo, `brew bundle check --file=homebrew/Brewfile`. Open each 1Password item you will need. Make sure you can sign in to 1Password without this Mac (a second device, or the Secret Key and password in hand). Then sign out of iCloud, Messages and app licences.
-6. **Wipe** (System Settings > General > Transfer or Reset > Erase All Content and Settings).
-7. **Restore** with [Setting up a new Mac](#setting-up-a-new-mac), then verify: `brew bundle check`, `ssh -T git@github.com`, a restored `.env`, and `git status` in a sample repo.
-
 ## Script reference
 
 | Script | Run it | What it does |
@@ -192,8 +170,6 @@ Do this when you want a clean reinstall without losing anything. `CHECKLIST.md` 
 | `clone-developer.sh` | new Mac | Clones `repos.txt` into `~/Developer`; skips existing clones, clones into folders that already hold a `.env`. |
 | `bin/dotfiles-drift` | monthly | Lists Homebrew and App Store installs not in the Brewfile. Read-only. |
 | `shell/brewadd.sh` | sourced by `.zshrc` | `brewadd`, `caskadd`, `masadd`, `brewrm`, `caskrm`, `masrm`. |
-| `backup.sh` | before a wipe | Read-only audit into `review/`. |
-| `approve.sh` | before a wipe | Builds the Brewfile and manifests from `review/` into `out/`. |
 
 File formats: `repos.txt` is `<path under ~/Developer><TAB><remote url>`. `secrets.manifest` is `<path under ~/Developer><TAB><1Password document title>`. Lines starting with `#` are ignored.
 
