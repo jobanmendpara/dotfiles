@@ -2,6 +2,7 @@
 {{ if ne .chezmoi.os "darwin" -}}
 .aerospace.toml
 .config/karabiner
+.config/omniwm
 .config/raycast
 .config/yazi/vfs.toml
 {{- end }}
