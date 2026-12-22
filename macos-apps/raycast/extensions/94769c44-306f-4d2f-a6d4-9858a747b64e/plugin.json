@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "aerospace",
-  "description": "Control the AeroSpace tiling window manager on Mac: switch workspaces, focus and move windows, and view or trigger your shortcuts and config.",
-  "author": {
-    "name": "limonkufu"
-  },
-  "license": "MIT"
-}
