@@ -61,9 +61,9 @@ local displays: { ConfigRead } = { "monitors", "workspaces" }
 wm.keymap.set("Control+Option+Shift+Right Arrow", moveWorkspace(1), { reads = displays, label = "Workspace to next display" })
 wm.keymap.set("Control+Option+Shift+Left Arrow", moveWorkspace(-1), { reads = displays, label = "Workspace to previous display" })
 
--- Service mode: Control+Option+; then one key. Escape leaves it.
+-- Service mode: Control+Option+; turns it on, and it stays on until Escape.
 local service = "service"
-wm.keymap.set("Control+Option+Semicolon", wm.keymap.mode(service, { oneShot = true }))
+wm.keymap.set("Control+Option+Semicolon", wm.keymap.mode(service))
 
 wm.keymap.set("R", cmd.balanceSizes(), { mode = service })
 wm.keymap.set("F", cmd.toggleFocusedWindowFloating(), { mode = service })
@@ -104,3 +104,7 @@ end
 local windows: { ConfigRead } = { "monitors", "workspaceWindows" }
 wm.keymap.set("Right Arrow", moveWindow(1), { mode = service, reads = windows, label = "Window to next display" })
 wm.keymap.set("Left Arrow", moveWindow(-1), { mode = service, reads = windows, label = "Window to previous display" })
+
+-- Reorder the focused window within its tab stack. Hold to keep moving.
+wm.keymap.set("Up Arrow", cmd.moveWindowUp(), { mode = service, repeatWhileHeld = true })
+wm.keymap.set("Down Arrow", cmd.moveWindowDown(), { mode = service, repeatWhileHeld = true })
